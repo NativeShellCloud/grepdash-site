@@ -16,7 +16,7 @@ hero:
       link: /zh/getting-started
     - theme: alt
       text: 了解 GrepDash
-      link: https://jetsquirrel.github.io/grepdash-site/zh/
+      link: https://nativeshellcloud.github.io/grepdash-site/zh/
 features:
   - title: 安装与连接
     details: 下载 Windows、macOS 或 Linux 桌面版，连接 GreptimeDB，写入演示数据。
@@ -44,6 +44,6 @@ features:
     linkText: MCP 参考
 ---
 
-本文档对应 [GrepDash v0.4.0](https://github.com/JetSquirrel/GrepDash/releases/latest)。GrepDash 是社区项目，与 Greptime 无关联。
+本文档对应 [GrepDash v0.4.0](https://github.com/NativeShellCloud/GrepDash/releases/latest)。GrepDash 是社区项目，与 Greptime 无关联。
 
 第一次用，先看[安装与连接](/zh/getting-started)。查阅参考，可以看 [HCL 看板格式](/zh/dashboards)、[设置与快捷键](/zh/settings)和[常见问题](/zh/troubleshooting)。

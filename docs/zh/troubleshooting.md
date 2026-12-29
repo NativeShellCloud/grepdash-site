@@ -5,7 +5,7 @@ description: "GrepDash 常见问题的解决办法：macOS 拒绝打开应用、
 
 # 常见问题
 
-先找到现象，再看原因和解决办法。如果这里没有你的问题，请[提一个 issue](https://github.com/JetSquirrel/GrepDash/issues)，写明你做了什么、发生了什么。
+先找到现象，再看原因和解决办法。如果这里没有你的问题，请[提一个 issue](https://github.com/NativeShellCloud/GrepDash/issues)，写明你做了什么、发生了什么。
 
 ## 打开应用 {#opening}
 

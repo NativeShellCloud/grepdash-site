@@ -9,7 +9,7 @@ GrepDash 是一个面向 GreptimeDB 的桌面应用，通过 GreptimeDB 的 HTTP
 
 ## 1. 下载 {#download}
 
-从[最新发布页](https://github.com/JetSquirrel/GrepDash/releases/latest)下载对应系统的压缩包。本文档对应 v0.4.0。
+从[最新发布页](https://github.com/NativeShellCloud/GrepDash/releases/latest)下载对应系统的压缩包。本文档对应 v0.4.0。
 
 | 系统 | 文件 |
 | --- | --- |
@@ -93,7 +93,7 @@ docker run -p 127.0.0.1:4000-4003:4000-4003 \
 仓库里有一个写演示数据的脚本。它不在桌面版下载包里，所以需要先克隆仓库，并安装 [Bun](https://bun.sh)：
 
 ```sh
-git clone https://github.com/JetSquirrel/GrepDash
+git clone https://github.com/NativeShellCloud/GrepDash
 cd GrepDash
 bun scripts/datagen.ts --backfill-minutes 60
 ```
