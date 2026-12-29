@@ -24,6 +24,7 @@
 .VPHero .image-src {
   max-width: 200px;
   max-height: 200px;
+  aspect-ratio: 1;
 }
 
 /* The language label on a code block is text too: keep it above AA. */

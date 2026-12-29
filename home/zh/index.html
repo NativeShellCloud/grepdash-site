@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://nativeshellcloud.github.io/grepdash-site/">
 <link rel="alternate" hreflang="zh-CN" href="https://nativeshellcloud.github.io/grepdash-site/zh/">
 <link rel="alternate" hreflang="x-default" href="https://nativeshellcloud.github.io/grepdash-site/">
-<link rel="alternate" type="text/markdown" href="/grepdash-site/zh/index.md">
+<link rel="alternate" type="text/markdown" href="https://nativeshellcloud.github.io/grepdash-site/zh/index.md">
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://nativeshellcloud.github.io/grepdash-site/llms.txt">
 <link rel="icon" type="image/png" sizes="96x96" href="/grepdash-site/favicon.png">
 <link rel="stylesheet" href="/grepdash-site/styles.css">
@@ -31,6 +31,7 @@
 <meta name="twitter:title" content="GrepDash — GreptimeDB 的桌面客户端">
 <meta name="twitter:description" content="用 HCL 写看板，查看指标、日志和链路，改数据前先预览。免费，支持 Windows、macOS 和 Linux。">
 <meta name="twitter:image" content="https://nativeshellcloud.github.io/grepdash-site/og-image.png">
+<meta name="twitter:image:alt" content="GrepDash 窗口：一份 GreptimeDB 指标看板，旁边是它的 HCL 源码">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,7 +50,7 @@
       "name": "GrepDash",
       "url": "https://nativeshellcloud.github.io/grepdash-site/",
       "logo": { "@type": "ImageObject", "url": "https://nativeshellcloud.github.io/grepdash-site/assets/logo-160.png" },
-      "sameAs": ["https://github.com/NativeShellCloud/GrepDash"]
+      "sameAs": ["https://github.com/NativeShellCloud/GrepDash", "https://nativeshell.cloud/", "https://github.com/NativeShellCloud"]
     },
     {
       "@type": "SoftwareApplication",
@@ -68,13 +69,13 @@
       "codeRepository": "https://github.com/NativeShellCloud/GrepDash",
       "image": "https://nativeshellcloud.github.io/grepdash-site/og-image.png",
       "featureList": [
-        "Dashboards written in HCL, with panels you drag and resize into place, variables, Grafana-style macros and a query builder",
-        "Import Grafana dashboard JSON",
-        "PromQL metrics explorer, log search with live tail, trace waterfall and service map",
-        "Task templates that preview with a dry run before they write: import JSON logs, aggregate over time, find anomalies, search logs, set data retention",
-        "Tables, SQL, line protocol and log writes, pipelines and flows",
-        "Install and start a local GreptimeDB from the app",
-        "An MCP server for AI agents, installed from Settings, read-only by default"
+        "用 HCL 编写看板，支持拖动与缩放面板、变量、Grafana 风格宏和无 SQL 查询构建器",
+        "导入 Grafana 看板 JSON 模型",
+        "PromQL 指标浏览器、支持实时跟随的日志搜索、链路瀑布图与服务拓扑",
+        "改数据前先 dry run 预览的任务模板：导入 JSON 日志、按时间聚合、找异常、搜索日志、设置数据保留",
+        "表、SQL、行协议与日志写入、Pipeline 和 Flow",
+        "在应用内安装并启动本机 GreptimeDB",
+        "从设置安装的 AI Agent MCP 服务，默认只读"
       ],
       "author": { "@type": "Person", "name": "JetSquirrel", "url": "https://github.com/JetSquirrel" },
       "publisher": { "@id": "https://nativeshellcloud.github.io/grepdash-site/#organization" }
@@ -99,7 +100,7 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="hero">
   <div class="wrap topbar">
-    <a class="brand" href="/grepdash-site/zh/"><img src="/grepdash-site/assets/logo-160.png" alt="" width="32" height="32">GrepDash</a>
+    <a class="brand" href="/grepdash-site/zh/"><img src="/grepdash-site/assets/logo-160.png" alt="" width="32" height="32" decoding="async">GrepDash</a>
     <nav aria-label="站点">
       <a href="/grepdash-site/docs/zh/">文档</a>
       <a class="wide" href="https://github.com/NativeShellCloud/GrepDash">GitHub</a>
@@ -133,22 +134,22 @@
       <button type="button" role="tab" id="tab-mcp" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="mcp">MCP 服务</button>
     </div>
 
-    <div class="app" id="app-window" data-app role="tabpanel" aria-label="用示例数据画出的 GrepDash 窗口">
+    <div class="app" id="app-window" data-app role="tabpanel" aria-labelledby="tab-dash">
       <div class="app-chrome" aria-hidden="true"><i></i><i></i><i></i><span data-chrome>GrepDash</span></div>
       <div class="app-body">
-        <nav class="app-side" aria-label="GrepDash sidebar (sample)">
-          <div class="logo"><img src="/grepdash-site/assets/logo-160.png" alt="" width="22" height="22"><span>GrepDash</span></div>
-          <h4>Observe</h4>
+        <div class="app-side" aria-hidden="true">
+          <div class="logo"><img src="/grepdash-site/assets/logo-160.png" alt="" width="22" height="22" decoding="async"><span>GrepDash</span></div>
+          <div class="side-group">Observe</div>
           <div class="item on" data-nav="dashboards"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboards</span></div>
           <div class="item" data-nav="metrics"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l3.5-4 3 3L19 8"/></svg><span>Metrics</span></div>
           <div class="item" data-nav="logs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h8M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Logs</span></div>
           <div class="item" data-nav="traces"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7M7 10h10M10 15h6M6 20h5"/></svg><span>Traces</span></div>
-          <h4>Data tools</h4>
+          <div class="side-group">Data tools</div>
           <div class="item" data-nav="tasks"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5L7 4.5z"/></svg><span>Start a task</span></div>
           <div class="item" data-nav="data"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Data</span></div>
           <div class="grow"></div>
           <div class="item" data-nav="settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></div>
-        </nav>
+        </div>
 
         <div class="app-main">
           <div class="app-top">
@@ -174,7 +175,7 @@
               </div>
               <button type="button" class="btn ghost" data-undo disabled title="Undo the last layout change" aria-label="Undo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="wide">Undo</span></button>
               <span class="spacer"></span>
-              <button type="button" class="btn ghost hide-narrow">Cancel</button>
+              <button type="button" class="btn ghost hide-narrow" data-cancel>Cancel</button>
               <button type="button" class="btn primary" data-save><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 3v5h7M8 21v-7h8v7"/></svg>Save</button>
             </div>
             <div class="dash" data-view="graph">
@@ -229,9 +230,9 @@ dashboard "service-overview" {
                   <span class="chip range"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Last 1 hour</span>
                 </div>
                 <div class="panels" data-panels>
-                  <div class="panel w6"><h5>p99 latency</h5><div class="stat-value bad">318<small>ms</small></div><div class="sub">Above 250 ms</div></div>
-                  <div class="panel w18"><h5>cpu</h5><svg class="chart" viewBox="0 0 400 112" preserveAspectRatio="none" role="img" aria-label="CPU by host over the last hour"><g class="series"><path d="M4 66 L60 60 L120 70 L180 62 L240 66 L270 40 L300 30 L340 44 L396 48" stroke="var(--a-c3)" vector-effect="non-scaling-stroke"/><path d="M4 70 L80 66 L160 72 L240 68 L320 70 L396 66" stroke="var(--a-c1)" vector-effect="non-scaling-stroke"/><path d="M4 78 L80 82 L160 76 L240 80 L320 78 L396 80" stroke="var(--a-c2)" vector-effect="non-scaling-stroke"/></g></svg></div>
-                  <div class="panel w24"><h5>errors</h5><div class="loglines"><div><time>09:58:12</time><span class="lv error">error</span>web-3  POST /api/orders 500: db timeout after 3000ms</div><div><time>09:55:03</time><span class="lv error">error</span>web-1  GET /api/cart 502: upstream reset</div></div></div>
+                  <div class="panel w6"><div class="panel-title">p99 latency</div><div class="stat-value bad">318<small>ms</small></div><div class="sub">Above 250 ms</div></div>
+                  <div class="panel w18"><div class="panel-title">cpu</div><svg class="chart" viewBox="0 0 400 112" preserveAspectRatio="none" role="img" aria-label="CPU by host over the last hour"><g class="series"><path d="M4 66 L60 60 L120 70 L180 62 L240 66 L270 40 L300 30 L340 44 L396 48" stroke="var(--a-c3)" vector-effect="non-scaling-stroke"/><path d="M4 70 L80 66 L160 72 L240 68 L320 70 L396 66" stroke="var(--a-c1)" vector-effect="non-scaling-stroke"/><path d="M4 78 L80 82 L160 76 L240 80 L320 78 L396 80" stroke="var(--a-c2)" vector-effect="non-scaling-stroke"/></g></svg></div>
+                  <div class="panel w24"><div class="panel-title">errors</div><div class="loglines"><div><time>09:58:12</time><span class="lv error">error</span>web-3  POST /api/orders 500: db timeout after 3000ms</div><div><time>09:55:03</time><span class="lv error">error</span>web-1  GET /api/cart 502: upstream reset</div></div></div>
                 </div>
               </div>
             </div>
@@ -243,12 +244,12 @@ dashboard "service-overview" {
             <div class="task">
               <div class="task-head"><b>Import JSON logs</b><span>Map fields, parse the time, preview the rows, then write one batch</span></div>
               <div class="steps-row" data-steps role="tablist" aria-label="Steps">
-                <button type="button" class="step" role="tab" aria-selected="false"><b>File or pasted records</b><span>3 records · NDJSON</span></button><span class="link" aria-hidden="true"></span>
-                <button type="button" class="step" role="tab" aria-selected="true"><b>Map fields</b><span>5 columns, 1 renamed</span></button><span class="link" aria-hidden="true"></span>
-                <button type="button" class="step" role="tab" aria-selected="false"><b>Parse timestamp</b><span>ts · RFC 3339</span></button><span class="link" aria-hidden="true"></span>
-                <button type="button" class="step" role="tab" aria-selected="false"><b>Target table</b><span>app_logs · pipeline import_app_logs</span></button>
+                <button type="button" class="step" id="step-tab-source" role="tab" aria-controls="step-detail-panel" aria-selected="false" tabindex="-1"><b>File or pasted records</b><span>3 records · NDJSON</span></button><span class="link" aria-hidden="true"></span>
+                <button type="button" class="step" id="step-tab-mapping" role="tab" aria-controls="step-detail-panel" aria-selected="true"><b>Map fields</b><span>5 columns, 1 renamed</span></button><span class="link" aria-hidden="true"></span>
+                <button type="button" class="step" id="step-tab-timestamp" role="tab" aria-controls="step-detail-panel" aria-selected="false" tabindex="-1"><b>Parse timestamp</b><span>ts · RFC 3339</span></button><span class="link" aria-hidden="true"></span>
+                <button type="button" class="step" id="step-tab-target" role="tab" aria-controls="step-detail-panel" aria-selected="false" tabindex="-1"><b>Target table</b><span>app_logs · pipeline import_app_logs</span></button>
               </div>
-              <div class="step-detail" data-step-detail></div>
+              <div class="step-detail" id="step-detail-panel" role="tabpanel" aria-labelledby="step-tab-mapping" data-step-detail></div>
               <div class="task-actions">
                 <span class="note" data-task-note>Mapped here as you edit. Preview checks the rows with GreptimeDB's pipeline dry run and writes nothing.</span>
                 <button type="button" class="btn" data-preview><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5L7 4.5z"/></svg>Preview</button>
@@ -457,6 +458,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
       <a href="/grepdash-site/docs/zh/">文档</a>
       <a href="https://github.com/NativeShellCloud/GrepDash">GitHub</a>
       <a href="https://github.com/NativeShellCloud/GrepDash/releases">版本发布</a>
+      <a href="https://nativeshell.cloud/">NativeShellCloud</a>
       <a href="/grepdash-site/llms.txt">llms.txt</a>
     </nav>
   </div>

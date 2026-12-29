@@ -8,7 +8,9 @@ cd "$(dirname "$0")/.."
 
 out=dist/grepdash-site
 rm -rf dist
-npm --prefix docs ci --silent
+if [ -n "${CI:-}" ] || [ ! -d docs/node_modules ]; then
+  npm --prefix docs ci --silent
+fi
 npm --prefix docs run build          # writes $out/docs (see outDir)
 cp -R home/. "$out/"
 touch "$out/.nojekyll"               # serve .md and dotfiles as they are
