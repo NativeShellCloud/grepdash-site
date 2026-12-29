@@ -5,7 +5,7 @@ description: "Fixes for common GrepDash problems: macOS refusing to open the app
 
 # Troubleshooting
 
-Find the symptom, then the cause and fix. If your problem is not here, [open an issue](https://github.com/JetSquirrel/GrepDash/issues) with what you did and what happened.
+Find the symptom, then the cause and fix. If your problem is not here, [open an issue](https://github.com/NativeShellCloud/GrepDash/issues) with what you did and what happened.
 
 ## Opening the app {#opening}
 

@@ -9,7 +9,7 @@ GrepDash is a desktop app for GreptimeDB. It reads and writes through GreptimeDB
 
 ## 1. Download {#download}
 
-Download the archive for your system from the [latest release](https://github.com/JetSquirrel/GrepDash/releases/latest). These pages describe v0.4.0.
+Download the archive for your system from the [latest release](https://github.com/NativeShellCloud/GrepDash/releases/latest). These pages describe v0.4.0.
 
 | System | File |
 | --- | --- |
@@ -93,7 +93,7 @@ docker run -p 127.0.0.1:4000-4003:4000-4003 \
 The repository has a script that writes demo telemetry. It is not part of the desktop download, so you need a clone of the repository and [Bun](https://bun.sh):
 
 ```sh
-git clone https://github.com/JetSquirrel/GrepDash
+git clone https://github.com/NativeShellCloud/GrepDash
 cd GrepDash
 bun scripts/datagen.ts --backfill-minutes 60
 ```

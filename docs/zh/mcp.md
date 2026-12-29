@@ -32,7 +32,7 @@ GrepDash 升级后，卡片会提示服务版本较旧，并提供 **Update to**
 
 ### 从发布页下载 {#from-a-release}
 
-从 0.2.0 起，每个 [GitHub 发布](https://github.com/JetSquirrel/GrepDash/releases)都附带 Windows（x86_64）、Linux（x86_64）和 macOS（Apple 芯片）版的服务，文件名为 `grepdash-mcp-<版本>-<平台>-<架构>.tar.gz`，并列在 `SHA256SUMS` 里。每个压缩包里只有这一个程序：
+从 0.2.0 起，每个 [GitHub 发布](https://github.com/NativeShellCloud/GrepDash/releases)都附带 Windows（x86_64）、Linux（x86_64）和 macOS（Apple 芯片）版的服务，文件名为 `grepdash-mcp-<版本>-<平台>-<架构>.tar.gz`，并列在 `SHA256SUMS` 里。每个压缩包里只有这一个程序：
 
 ```sh
 tar -xzf grepdash-mcp-<版本>-linux-x86_64.tar.gz
@@ -44,7 +44,7 @@ tar -xzf grepdash-mcp-<版本>-linux-x86_64.tar.gz
 需要克隆仓库并安装 [Bun](https://bun.sh)：
 
 ```sh
-git clone https://github.com/JetSquirrel/GrepDash
+git clone https://github.com/NativeShellCloud/GrepDash
 cd GrepDash
 bun mcp/server.ts --help
 ```

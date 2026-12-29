@@ -2,12 +2,12 @@
 
 > GrepDash 是免费的 GreptimeDB 桌面客户端：用 HCL 写看板，查看指标、日志和链路，改数据之前先预览。支持 Windows、macOS 和 Linux。社区项目，非官方，与 Greptime 没有任何关联。
 
-Source: https://jetsquirrel.github.io/grepdash-site/zh/
+Source: https://nativeshellcloud.github.io/grepdash-site/zh/
 
-下载 {{VERSION}} 版：https://github.com/JetSquirrel/GrepDash/releases/latest
+下载 {{VERSION}} 版：https://github.com/NativeShellCloud/GrepDash/releases/latest
 （Windows x86-64 ZIP、Apple 芯片 macOS ZIP、Linux x86-64 压缩包，以及 `SHA256SUMS`。）
 
-文档：https://jetsquirrel.github.io/grepdash-site/docs/zh/
+文档：https://nativeshellcloud.github.io/grepdash-site/docs/zh/
 
 ## 三类信号，放在一处
 
@@ -27,7 +27,7 @@ GrepDash 的看板就是一个简短的 HCL 文件。拖动面板摆好位置，
 - 拖一拖，或者直接写：在 Graph 视图里拖动面板来移动，拖动右下角来调整大小，也可以删除面板；每个改动都以一次小的文本编辑写进 HCL，注释不会丢，Undo 可以撤回。Code 视图就是 HCL。
 - 支持多层文件夹。
 
-参考文档：https://jetsquirrel.github.io/grepdash-site/docs/zh/dashboards
+参考文档：https://nativeshellcloud.github.io/grepdash-site/docs/zh/dashboards
 
 ## 改数据之前，先预览
 
@@ -47,7 +47,7 @@ Claude Code、Claude Desktop 和各种编辑器可以通过 GrepDash 的 MCP 服
 claude mcp add grepdash -- /path/to/grepdash-mcp --url http://localhost:4000 --database public
 ```
 
-配置说明：https://jetsquirrel.github.io/grepdash-site/docs/zh/mcp
+配置说明：https://nativeshellcloud.github.io/grepdash-site/docs/zh/mcp
 
 ## 还没有 GreptimeDB？
 

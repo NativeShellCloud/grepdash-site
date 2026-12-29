@@ -30,7 +30,7 @@
     macos: ['macos-arm64.zip', 'macOS', zh ? 'Apple 芯片 Mac' : 'Apple silicon Macs'],
     linux: ['linux-x86_64.tar.gz', 'Linux', zh ? 'Linux x86-64 压缩包' : 'Linux x86-64, a tarball'],
   }[os];
-  const href = `https://github.com/JetSquirrel/GrepDash/releases/download/v${version}/GrepDash-${version}-${asset[0]}`;
+  const href = `https://github.com/NativeShellCloud/GrepDash/releases/download/v${version}/GrepDash-${version}-${asset[0]}`;
   for (const link of document.querySelectorAll('[data-download]')) {
     link.href = href;
     const label = link.querySelector('[data-download-label]');

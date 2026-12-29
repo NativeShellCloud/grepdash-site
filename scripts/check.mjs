@@ -32,7 +32,7 @@ for (const page of pages) {
   if (html.includes('{{VERSION}}')) problems.push(`${name}: {{VERSION}} was not replaced`)
 
   for (const [, url] of html.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
-    const path = url.startsWith('https://jetsquirrel.github.io/') ? url.slice('https://jetsquirrel.github.io'.length) : url
+    const path = url.startsWith('https://nativeshellcloud.github.io/') ? url.slice('https://nativeshellcloud.github.io'.length) : url
     if (!path.startsWith('/')) continue
     if (!path.startsWith(prefix)) problems.push(`${name}: ${url} is outside ${prefix}`)
     else if (!resolves(path)) problems.push(`${name}: ${url} does not resolve`)

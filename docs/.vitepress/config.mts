@@ -4,13 +4,13 @@ import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
 
 // The app's repository: downloads, the GitHub link, and the code the pages
 // describe. The pages themselves live in the site repository.
-const repository = 'https://github.com/JetSquirrel/GrepDash'
-const siteRepository = 'https://github.com/JetSquirrel/grepdash-site'
+const repository = 'https://github.com/NativeShellCloud/GrepDash'
+const siteRepository = 'https://github.com/NativeShellCloud/grepdash-site'
 // GitHub Pages serves this repository under /grepdash-site/; the docs sit
 // under /docs/ beside the product page. Every absolute URL the pages hand to
 // crawlers and link previews starts here. With a custom domain, change
 // `pathPrefix` here and in home/ (scripts/check.mjs finds every use).
-const origin = 'https://jetsquirrel.github.io'
+const origin = 'https://nativeshellcloud.github.io'
 const pathPrefix = '/grepdash-site/'
 const home = `${origin}${pathPrefix}`
 const site = `${home}docs/`

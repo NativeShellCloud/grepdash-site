@@ -1,15 +1,15 @@
 # GrepDash site
 
-The website for [GrepDash](https://github.com/JetSquirrel/GrepDash): the
+The website for [GrepDash](https://github.com/NativeShellCloud/GrepDash): the
 product page and the documentation, published together on GitHub Pages.
 
 | Address | Source |
 | --- | --- |
-| [jetsquirrel.github.io/grepdash-site](https://jetsquirrel.github.io/grepdash-site/) | `home/`: static HTML and CSS, English, and Chinese in `zh/` |
-| [jetsquirrel.github.io/grepdash-site/docs](https://jetsquirrel.github.io/grepdash-site/docs/) | `docs/`: a VitePress site, English, and Chinese in `zh/` |
+| [nativeshellcloud.github.io/grepdash-site](https://nativeshellcloud.github.io/grepdash-site/) | `home/`: static HTML and CSS, English, and Chinese in `zh/` |
+| [nativeshellcloud.github.io/grepdash-site/docs](https://nativeshellcloud.github.io/grepdash-site/docs/) | `docs/`: a VitePress site, English, and Chinese in `zh/` |
 
 The app, and the code these pages describe, live in
-[JetSquirrel/GrepDash](https://github.com/JetSquirrel/GrepDash). A change to
+[NativeShellCloud/GrepDash](https://github.com/NativeShellCloud/GrepDash). A change to
 the app that changes what the docs say needs a pull request here too.
 
 ## Work on it locally
@@ -97,7 +97,7 @@ lede, download and demo tabs hidden. Retake it when the hero changes.
 
 ## Moving to a custom domain
 
-Every absolute address starts with `https://jetsquirrel.github.io/grepdash-site/`,
+Every absolute address starts with `https://nativeshellcloud.github.io/grepdash-site/`,
 and every site path with `/grepdash-site/`. For a custom domain, replace both
 across `home/`, change `origin` and `pathPrefix` in `docs/.vitepress/config.mts`,
 `prefix` in `scripts/check.mjs`, and `out` in `scripts/build.sh`, then add a
