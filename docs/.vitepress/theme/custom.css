@@ -1,17 +1,34 @@
 /* GrepDash docs: the product page's pine and mint, on VitePress's default
  * theme. Brand text stays dark enough for AA on white; the mint is for
- * buttons and fills, where dark text sits on it. */
+ * buttons and fills, where dark text sits on it. System fonts only for zero
+ * external network requests. */
 :root {
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --vp-font-family-mono: ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
+
   --vp-c-brand-1: #1d6b55;
   --vp-c-brand-2: #237d63;
   --vp-c-brand-3: #2a8c70;
   --vp-c-brand-soft: rgba(111, 214, 185, 0.18);
+
+  --vp-c-bg-soft: #f2f7f5;
+  --vp-c-bg-alt: #f5f9f7;
+  --vp-c-border: #d5e2dc;
+  --vp-c-divider: #e0eae5;
+
   --vp-button-brand-text: #12261e;
   --vp-button-brand-bg: #6fd6b9;
+  --vp-button-brand-border: #5cc7a9;
   --vp-button-brand-hover-text: #12261e;
-  --vp-button-brand-hover-bg: #8ae0c8;
+  --vp-button-brand-hover-bg: #84dfc5;
+  --vp-button-brand-hover-border: #4cbf9e;
   --vp-button-brand-active-text: #12261e;
   --vp-button-brand-active-bg: #5cc7a9;
+
+  --vp-home-hero-name-color: #173229;
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(111, 214, 185, 0.42) 0%, rgba(111, 214, 185, 0) 70%);
+  --vp-home-hero-image-filter: blur(44px);
 }
 
 .dark {
@@ -19,23 +36,130 @@
   --vp-c-brand-2: #6fd6b9;
   --vp-c-brand-3: #58c3a5;
   --vp-c-brand-soft: rgba(111, 214, 185, 0.16);
+
+  --vp-c-bg: #0e1714;
+  --vp-c-bg-soft: #13201b;
+  --vp-c-bg-alt: #101b17;
+  --vp-c-bg-elv: #162620;
+  --vp-c-border: #253830;
+  --vp-c-divider: #1f3029;
+
+  --vp-home-hero-name-color: #e2eee9;
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(111, 214, 185, 0.28) 0%, rgba(111, 214, 185, 0) 70%);
 }
 
+/* Hero balance and subtle polish */
 .VPHero .image-src {
   max-width: 200px;
   max-height: 200px;
   aspect-ratio: 1;
 }
+.VPHero .name,
+.VPHero .text {
+  letter-spacing: -0.025em;
+}
+:lang(zh) .VPHero .name,
+:lang(zh) .VPHero .text {
+  letter-spacing: 0;
+}
+.VPButton.brand,
+.VPButton.alt {
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.VPButton.brand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(23, 50, 41, 0.26);
+}
+.VPButton.alt:hover {
+  transform: translateY(-1px);
+}
 
-/* The language label on a code block is text too: keep it above AA. */
+/* Feature cards on docs home */
+.VPFeature {
+  border-color: var(--vp-c-divider);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.VPFeature:hover {
+  border-color: #6fd6b9;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -16px rgba(18, 42, 34, 0.22);
+}
+.dark .VPFeature:hover {
+  border-color: rgba(111, 214, 185, 0.5);
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.5);
+}
+
+/* Code blocks: crisp hairline border & accessible language label */
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
 .vp-doc div[class*='language-'] > span.lang {
-  color: #5c5c5c;
+  color: #55645e;
+  font-weight: 600;
 }
 .dark .vp-doc div[class*='language-'] > span.lang {
-  color: #a8a8a8;
+  color: #9eb3aa;
+}
+.vp-doc :not(pre) > code {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
 }
 
-/* Notes that say what a feature does not do yet read as plain asides. */
+/* Callouts: unified mint/pine accent left bar */
+.vp-doc .custom-block {
+  border-radius: 10px;
+  border-left-width: 3px;
+}
 .vp-doc .custom-block.info {
-  border-left: 3px solid var(--vp-c-brand-1);
+  border-left-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-soft);
+}
+.vp-doc .custom-block.tip {
+  border-left-color: #4cbf9e;
+}
+
+/* Tables: cleaner header tint and subtle hover highlight */
+.vp-doc table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.vp-doc th {
+  background-color: var(--vp-c-bg-soft);
+  border-top: 0;
+  border-bottom: 1px solid var(--vp-c-border);
+  font-weight: 650;
+}
+.vp-doc th:first-child,
+.vp-doc td:first-child {
+  border-left: 0;
+}
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+  border-right: 0;
+}
+.vp-doc tbody tr:last-child td {
+  border-bottom: 0;
+}
+.vp-doc tbody tr {
+  transition: background-color 0.14s ease;
+}
+.vp-doc tbody tr:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPButton.brand,
+  .VPButton.alt,
+  .VPFeature {
+    transition: none;
+  }
+  .VPButton.brand:hover,
+  .VPButton.alt:hover,
+  .VPFeature:hover {
+    transform: none;
+  }
 }

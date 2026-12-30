@@ -122,16 +122,22 @@
     </h1>
     <p class="lede">GrepDash 是 GreptimeDB 的桌面客户端。用代码编写看板，从指标顺着日志查到链路，修改数据前先预览。</p>
     <div class="get">
-      <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>下载 GrepDash</span></a>
+      <div class="get-actions">
+        <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>下载 GrepDash</span></a>
+        <a class="button quiet" href="/grepdash-site/docs/zh/">文档</a>
+      </div>
       <p class="get-note"><span data-download-note>{{VERSION}} 版，支持 Windows、macOS 和 Linux。</span><a href="https://github.com/NativeShellCloud/GrepDash/releases/latest">全部下载</a>。非官方社区项目。</p>
     </div>
   </div>
 
   <div class="wrap demo">
-    <div class="demo-tabs" role="tablist" aria-label="演示">
-      <button type="button" role="tab" id="tab-dash" aria-controls="app-window" aria-selected="true" data-demo-tab="dash">看板</button>
-      <button type="button" role="tab" id="tab-task" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="task">开始任务</button>
-      <button type="button" role="tab" id="tab-mcp" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="mcp">MCP 服务</button>
+    <div class="demo-bar">
+      <div class="demo-tabs" role="tablist" aria-label="演示">
+        <button type="button" role="tab" id="tab-dash" aria-controls="app-window" aria-selected="true" data-demo-tab="dash">看板</button>
+        <button type="button" role="tab" id="tab-task" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="task">开始任务</button>
+        <button type="button" role="tab" id="tab-mcp" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="mcp">MCP 服务</button>
+      </div>
+      <span class="demo-cue"><i class="cue-dot" aria-hidden="true"></i>交互式预览 — 可在窗口内点击体验</span>
     </div>
 
     <div class="app" id="app-window" data-app role="tabpanel" aria-labelledby="tab-dash">
@@ -331,6 +337,11 @@ dashboard "service-overview" {
           <h2>可进代码评审的 HCL 看板</h2>
           <p>GrepDash 看板就是一个简短的 HCL 文件。拖动面板调整布局时 HCL 会同步更新，也可以直接编辑 HCL。保存前按行列出所有问题。</p>
         </div>
+        <div class="code-frame">
+          <div class="code-bar">
+            <span class="code-title">service-overview.hcl</span>
+            <button type="button" class="code-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>复制</span></button>
+          </div>
 <pre class="code"><code><span class="k">panel</span> <span class="s">"cpu"</span> {
   type = <span class="s">"timeseries"</span>
   <span class="k">builder</span> {
@@ -342,6 +353,7 @@ dashboard "service-overview" {
     filters    = [{ column = <span class="s">"host"</span>, op = <span class="s">"="</span>, value = <span class="s">"$host"</span> }]
   }
 }</code></pre>
+        </div>
       </div>
       <dl class="facts">
         <dt>PromQL、SQL，或用构建器</dt>
@@ -390,9 +402,15 @@ dashboard "service-overview" {
           <h2>让 AI Agent 看到同样的视图</h2>
           <p>通过 GrepDash 的 MCP 服务，Claude Code、Claude Desktop 和各类编辑器可以查询 GreptimeDB、校验看板、起草任务。在 <b>Settings → AI assistants (MCP)</b> 中安装，再复制卡片针对当前连接生成的配置即可。</p>
         </div>
+        <div class="code-frame">
+          <div class="code-bar">
+            <span class="code-title">终端</span>
+            <button type="button" class="code-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>复制</span></button>
+          </div>
 <pre class="code"><code><span class="c"># Settings → AI assistants (MCP) → Install MCP server，然后：</span>
 claude mcp add grepdash -- /path/to/grepdash-mcp \
   --url http://localhost:4000 --database public</code></pre>
+        </div>
         <a class="more" href="/grepdash-site/docs/zh/mcp">配置 MCP 服务</a>
       </div>
       <div>
@@ -445,7 +463,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
       </div>
       <div class="get">
         <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>下载 GrepDash</span></a>
-        <p class="get-note"><a href="/grepdash-site/docs/zh/getting-started">快速上手</a></p>
+        <a class="button secondary" href="/grepdash-site/docs/zh/getting-started">快速上手</a>
       </div>
     </div>
   </section>
@@ -458,7 +476,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
       <a href="/grepdash-site/docs/zh/">文档</a>
       <a href="https://github.com/NativeShellCloud/GrepDash">GitHub</a>
       <a href="https://github.com/NativeShellCloud/GrepDash/releases">版本发布</a>
-      <a href="https://nativeshell.cloud/">NativeShellCloud</a>
+      <a href="https://nativeshell.cloud/">Native Shell Cloud</a>
       <a href="/grepdash-site/llms.txt">llms.txt</a>
     </nav>
   </div>
