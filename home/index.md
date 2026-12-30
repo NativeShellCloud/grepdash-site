@@ -2,12 +2,12 @@
 
 > An unofficial desktop app for GreptimeDB: HCL dashboards, metrics, logs, traces, and data tasks that preview before writing. For Windows, macOS, and Linux. Not made by or affiliated with Greptime.
 
-Source: https://nativeshellcloud.github.io/grepdash-site/
+Source: https://nativeshellcloud.github.io/GrepDash/
 
 Download version {{VERSION}}: https://github.com/NativeShellCloud/GrepDash/releases/latest
 (Windows x86-64 ZIP, macOS Apple silicon ZIP, Linux x86-64 tarball, and `SHA256SUMS`.)
 
-Documentation: https://nativeshellcloud.github.io/grepdash-site/docs/
+Documentation: https://nativeshellcloud.github.io/GrepDash/docs/
 
 ## Three signals in one place
 
@@ -27,7 +27,7 @@ A GrepDash dashboard is a plain HCL file. Drag panels into place and the HCL upd
 - Drag, or type: in Graph view, drag a panel to move it, drag its bottom-right corner to resize it, or remove it; each change updates the HCL as a targeted edit that preserves your comments, and Undo steps back through changes. Code view shows the HCL.
 - Organize dashboards in nested folders.
 
-Reference: https://nativeshellcloud.github.io/grepdash-site/docs/dashboards
+Reference: https://nativeshellcloud.github.io/GrepDash/docs/dashboards
 
 ## Preview before changing data
 
@@ -47,7 +47,7 @@ GrepDash's MCP server lets Claude Code, Claude Desktop, and editors query Grepti
 claude mcp add grepdash -- /path/to/grepdash-mcp --url http://localhost:4000 --database public
 ```
 
-Setup: https://nativeshellcloud.github.io/grepdash-site/docs/mcp
+Setup: https://nativeshellcloud.github.io/GrepDash/docs/mcp
 
 ## No GreptimeDB yet?
 

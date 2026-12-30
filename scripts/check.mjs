@@ -1,4 +1,4 @@
-// Checks the built site (dist/grepdash-site) before it is published. The docs
+// Checks the built site (dist/GrepDash) before it is published. The docs
 // build already fails on a dead link; this covers the hand-written pages:
 //   - every page under home/ has its Markdown twin;
 //   - no {{VERSION}} placeholder survived the build;
@@ -7,8 +7,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-const out = process.argv[2] ?? 'dist/grepdash-site'
-const prefix = '/grepdash-site/'
+const out = process.argv[2] ?? 'dist/GrepDash'
+const prefix = '/GrepDash/'
 const problems = []
 
 const walk = (dir) =>

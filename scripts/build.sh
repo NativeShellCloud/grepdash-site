@@ -1,12 +1,12 @@
 #!/bin/sh
-# Build the whole site into dist/grepdash-site: the product page from home/
+# Build the whole site into dist/GrepDash: the product page from home/
 # at the root, the VitePress docs under docs/. GitHub Pages serves the folder
-# at https://nativeshellcloud.github.io/grepdash-site/; node scripts/serve.mjs
+# at https://nativeshellcloud.github.io/GrepDash/; node scripts/serve.mjs
 # serves dist/ locally under the same paths.
 set -eu
 cd "$(dirname "$0")/.."
 
-out=dist/grepdash-site
+out=dist/GrepDash
 rm -rf dist
 if [ -n "${CI:-}" ] || [ ! -d docs/node_modules ]; then
   npm --prefix docs ci --silent

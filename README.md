@@ -5,8 +5,8 @@ product page and the documentation, published together on GitHub Pages.
 
 | Address | Source |
 | --- | --- |
-| [nativeshellcloud.github.io/grepdash-site](https://nativeshellcloud.github.io/grepdash-site/) | `home/`: static HTML and CSS, English, and Chinese in `zh/` |
-| [nativeshellcloud.github.io/grepdash-site/docs](https://nativeshellcloud.github.io/grepdash-site/docs/) | `docs/`: a VitePress site, English, and Chinese in `zh/` |
+| [nativeshellcloud.github.io/GrepDash](https://nativeshellcloud.github.io/GrepDash/) | `home/`: static HTML and CSS, English, and Chinese in `zh/` |
+| [nativeshellcloud.github.io/GrepDash/docs](https://nativeshellcloud.github.io/GrepDash/docs/) | `docs/`: a VitePress site, English, and Chinese in `zh/` |
 
 The app, and the code these pages describe, live in
 [NativeShellCloud/GrepDash](https://github.com/NativeShellCloud/GrepDash). A change to
@@ -18,12 +18,12 @@ The docs need Node.js 22 or newer.
 
 ```bash
 npm --prefix docs ci             # install the locked dependencies
-npm --prefix docs run dev        # docs only, http://localhost:5173/grepdash-site/docs/
-sh scripts/build.sh              # the whole site in dist/grepdash-site; fails on a dead link
-node scripts/serve.mjs          # http://localhost:8000/grepdash-site/, resolved as GitHub Pages does
+npm --prefix docs run dev        # docs only, http://localhost:5173/GrepDash/docs/
+sh scripts/build.sh              # the whole site in dist/GrepDash; fails on a dead link
+node scripts/serve.mjs          # http://localhost:8000/GrepDash/, resolved as GitHub Pages does
 ```
 
-Serve `dist/`, not `home/`: the pages link to `/grepdash-site/…`, the path
+Serve `dist/`, not `home/`: the pages link to `/GrepDash/…`, the path
 GitHub Pages serves them under, and the build fills in the version.
 
 English docs live in `docs/`; the Chinese pages sit in `docs/zh/` with the
@@ -69,7 +69,7 @@ The docs build fails on its own on a dead link.
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds every pull
 request and push. A push to `main`, a daily run, or a manual run publishes
-`dist/grepdash-site` to GitHub Pages. In the repository's settings, under
+`dist/GrepDash` to GitHub Pages. In the repository's settings, under
 **Pages**, set **Source** to **GitHub Actions** once.
 
 ## For search engines and assistants
@@ -97,8 +97,8 @@ lede, download and demo tabs hidden. Retake it when the hero changes.
 
 ## Moving to a custom domain
 
-Every absolute address starts with `https://nativeshellcloud.github.io/grepdash-site/`,
-and every site path with `/grepdash-site/`. For a custom domain, replace both
+Every absolute address starts with `https://nativeshellcloud.github.io/GrepDash/`,
+and every site path with `/GrepDash/`. For a custom domain, replace both
 across `home/`, change `origin` and `pathPrefix` in `docs/.vitepress/config.mts`,
 `prefix` in `scripts/check.mjs`, and `out` in `scripts/build.sh`, then add a
 `CNAME` file to `home/`.

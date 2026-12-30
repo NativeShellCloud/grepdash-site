@@ -1,23 +1,22 @@
 name: Site
 
-# Builds the product page and the docs into dist/grepdash-site and publishes
-# them to GitHub Pages. Pull requests build and check only, so a dead link or
-# a broken page fails the check before it reaches main. The daily run picks up
-# a new GrepDash release for the download buttons.
+# Builds and checks the product page and docs into dist/GrepDash so a dead link
+# or broken page fails before it reaches main. Publishing to GitHub Pages at
+# https://nativeshellcloud.github.io/GrepDash/ is handled by
+# NativeShellCloud/GrepDash/.github/workflows/pages.yml:
+#   gh workflow run pages.yml -R NativeShellCloud/GrepDash
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  schedule:
-    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: site-check-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -41,25 +40,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }} # read the latest GrepDash release without the anonymous rate limit
         run: sh scripts/build.sh
-
-      - name: Upload site
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: dist/grepdash-site
-
-  deploy:
-    name: Publish to GitHub Pages
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
