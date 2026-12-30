@@ -32,7 +32,7 @@ createServer(async (req, res) => {
     return
   }
   const status = file ? 200 : 404
-  file ??= join(root, 'grepdash-site', '404.html')
+  file ??= join(root, 'GrepDash', '404.html')
   res.writeHead(status, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' })
   res.end(await readFile(file))
-}).listen(port, () => console.log(`http://localhost:${port}/grepdash-site/`))
+}).listen(port, () => console.log(`http://localhost:${port}/GrepDash/`))

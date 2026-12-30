@@ -6,12 +6,12 @@ import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
 // describe. The pages themselves live in the site repository.
 const repository = 'https://github.com/NativeShellCloud/GrepDash'
 const siteRepository = 'https://github.com/NativeShellCloud/grepdash-site'
-// GitHub Pages serves this repository under /grepdash-site/; the docs sit
+// GitHub Pages serves this repository under /GrepDash/; the docs sit
 // under /docs/ beside the product page. Every absolute URL the pages hand to
 // crawlers and link previews starts here. With a custom domain, change
 // `pathPrefix` here and in home/ (scripts/check.mjs finds every use).
 const origin = 'https://nativeshellcloud.github.io'
-const pathPrefix = '/grepdash-site/'
+const pathPrefix = '/GrepDash/'
 const home = `${origin}${pathPrefix}`
 const site = `${home}docs/`
 const ogImage = `${home}og-image.png`
@@ -126,7 +126,7 @@ export default defineConfig({
   description: 'Guides and reference for GrepDash, an unofficial desktop workspace for GreptimeDB metrics, logs, traces, and dashboards.',
   base: `${pathPrefix}docs/`,
   // Beside the product page: scripts/build.sh copies home/ around this.
-  outDir: '../dist/grepdash-site/docs',
+  outDir: '../dist/GrepDash/docs',
   // GitHub Pages serves `page.html` at `/page`.
   cleanUrls: true,
   ignoreDeadLinks: false,

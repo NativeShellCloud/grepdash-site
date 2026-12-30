@@ -16,7 +16,7 @@ hero:
       link: /getting-started
     - theme: alt
       text: About GrepDash
-      link: https://nativeshellcloud.github.io/grepdash-site/
+      link: https://nativeshellcloud.github.io/GrepDash/
 features:
   - title: Install and connect
     details: Download the desktop app for Windows, macOS, or Linux, connect to GreptimeDB, and load demo data.

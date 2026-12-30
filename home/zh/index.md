@@ -2,12 +2,12 @@
 
 > GrepDash 是一款非官方的 GreptimeDB 桌面客户端：用 HCL 编写看板，查看指标、日志与链路，修改数据前先预览。支持 Windows、macOS 和 Linux。社区项目，与 Greptime 无任何关联。
 
-Source: https://nativeshellcloud.github.io/grepdash-site/zh/
+Source: https://nativeshellcloud.github.io/GrepDash/zh/
 
 下载 {{VERSION}} 版：https://github.com/NativeShellCloud/GrepDash/releases/latest
 （Windows x86-64 ZIP、Apple 芯片 macOS ZIP、Linux x86-64 压缩包，以及 `SHA256SUMS`。）
 
-文档：https://nativeshellcloud.github.io/grepdash-site/docs/zh/
+文档：https://nativeshellcloud.github.io/GrepDash/docs/zh/
 
 ## 三类信号，一处查看
 
@@ -27,7 +27,7 @@ GrepDash 看板就是一个简短的 HCL 文件。拖动面板调整布局时 HC
 - 可视化拖拽，或直接写代码：在 Graph 视图中拖动面板即可移动位置、拖动右下角调整大小或删除面板；每次改动都以最小范围编辑写回 HCL，保留原有注释，Undo 可逐步撤销。Code 视图直接编辑 HCL。
 - 支持用多层文件夹整理看板。
 
-参考文档：https://nativeshellcloud.github.io/grepdash-site/docs/zh/dashboards
+参考文档：https://nativeshellcloud.github.io/GrepDash/docs/zh/dashboards
 
 ## 修改数据前，先预览
 
@@ -47,7 +47,7 @@ GrepDash 看板就是一个简短的 HCL 文件。拖动面板调整布局时 HC
 claude mcp add grepdash -- /path/to/grepdash-mcp --url http://localhost:4000 --database public
 ```
 
-配置说明：https://nativeshellcloud.github.io/grepdash-site/docs/zh/mcp
+配置说明：https://nativeshellcloud.github.io/GrepDash/docs/zh/mcp
 
 ## 还没有 GreptimeDB？
 
