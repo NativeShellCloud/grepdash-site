@@ -1,11 +1,11 @@
 ---
-title: "The Data page: Tables, SQL, Write, Pipelines and Flows"
+title: "The Data page: Tables, SQL, Write, Pipelines, and Flows"
 description: "GrepDash's Data page: browse tables and DDL, run SQL with tabs and history, write line protocol or logs, edit and dry-run pipelines, and manage Flows."
 ---
 
 # Data
 
-The **Data** page has five tabs: **Tables**, **SQL**, **Write**, **Pipelines** and **Flows**. They work on the connection and database chosen in the top bar. Other pages open these tabs for you: a query from Logs, Traces, a task or a Flow opens in **SQL**, and a task's result buttons open the matching tab.
+The **Data** page has five tabs: **Tables**, **SQL**, **Write**, **Pipelines**, and **Flows**. They operate on the connection and database selected in the top bar. Other pages open these tabs for you: a query from Logs, Traces, a task, or a Flow opens in **SQL**, and a task's result buttons open the matching tab.
 
 ## Tables {#tables}
 
@@ -45,7 +45,7 @@ Tabs and their SQL are kept on this device, so they are still there the next tim
 
 ### Results
 
-- **Table** shows the rows. Large integers, such as nanosecond timestamps and ids, keep every digit.
+- **Table** shows the rows. Large integers, such as nanosecond timestamps and IDs, keep every digit.
 - **Chart** appears when the result has a time column and a numeric column. Each numeric column becomes a series, split by the text columns.
 - **Copy** copies the rows as CSV, TSV (for spreadsheets), JSON or a Markdown table.
 - `EXPLAIN` results show the plan as text.
@@ -91,7 +91,7 @@ The left panel lists your pipelines with **Filter** and **New**, and the built-i
 
 - **New** starts from a commented example pipeline. Name it, edit the YAML, and click **Create**.
 - **Save version** saves your changes as a new version. The badge next to the name shows the version; **unsaved** shows when you have changes.
-- The trash button deletes the pipeline's latest version, after a confirmation. Writes that name the pipeline fail until it exists again.
+- The trash button deletes the pipeline's latest version after a confirmation. Writes referencing the pipeline fail until it is recreated.
 - The write button opens **Write** with this pipeline chosen.
 
 **Try it on sample data** takes JSON, NDJSON or text lines. **Run** shows the rows the pipeline would write. Nothing is written.

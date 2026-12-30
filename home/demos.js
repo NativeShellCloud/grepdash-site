@@ -289,7 +289,7 @@
       const rate = list.length ? Math.max(...list.map((h) => errorRate[h])) : 0;
       return panel(name, 'w6',
         el('div', { class: `stat-value${rate > 1 ? ' bad' : ''}` }, rate.toFixed(1), el('small', { text: '%' })),
-        el('div', { class: 'sub', text: rate > 1 ? 'Above 1 %' : 'Under 1 %' }));
+        el('div', { class: 'sub', text: rate > 1 ? 'Above 1%' : 'Under 1%' }));
     }
     if (name === 'requests') {
       const W = 400;

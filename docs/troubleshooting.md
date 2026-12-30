@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting GrepDash"
-description: "Fixes for common GrepDash problems: macOS refusing to open the app, connection errors, local GreptimeDB install failures, empty Traces and MCP write refusals."
+description: "Fixes for common GrepDash problems: macOS blocking app launch, connection errors, local GreptimeDB install failures, empty Traces, and MCP write refusals."
 ---
 
 # Troubleshooting
@@ -12,7 +12,7 @@ Find the symptom, then the cause and fix. If your problem is not here, [open an 
 | Symptom | Cause and fix |
 | --- | --- |
 | macOS says GrepDash can't be opened, or can't check it for malicious software | The app is ad hoc signed and not notarized by Apple. Right-click `GrepDash.app`, choose **Open**, then **Open** again. If macOS still refuses, open **System Settings → Privacy & Security** and click **Open Anyway** next to the message about GrepDash. You only do this once. See [Open it the first time](/getting-started#first-open) |
-| There is no download for an Intel Mac, or for ARM Windows or Linux | Only macOS on Apple silicon, Windows x64 and Linux x64 are published. GrepDash is built with [NSH](https://nsh.dev); see the repository's README to build it yourself |
+| There is no download for an Intel Mac, or for ARM Windows or Linux | Only macOS (Apple silicon), Windows (x86-64), and Linux (x86-64) builds are published. GrepDash is built with [NSH](https://nsh.dev); see the repository's README to build it from source |
 
 ## Connecting {#connecting}
 
@@ -62,7 +62,7 @@ These messages appear in **Settings → GreptimeDB on this computer**.
 | Traces says **No traces in this database** | The page reads the `opentelemetry_traces` table, which GreptimeDB creates when it receives OTLP traces. Send traces to `/v1/otlp/v1/traces` on your GreptimeDB, as protobuf with the header `x-greptime-pipeline-name: greptime_trace_v1`, or switch to the database that has them. The [demo data](/getting-started#demo-data) writes traces into `public` |
 | Logs says **No log tables** | No table in the database has a timestamp and a text column. Write logs with **Data → Write**, or use [Import JSON logs](/tasks#import-json-logs) |
 | **… has no timestamp and text columns to read as logs** | The chosen table can't be read as logs. Choose another table |
-| **View trace** is missing in a log line's details | The line has no trace id column (`trace_id`, `traceid` or `trace`), or the database has no `opentelemetry_traces` table |
+| **View trace** is missing in a log line's details | The line has no trace ID column (`trace_id`, `traceid`, or `trace`), or the database has no `opentelemetry_traces` table |
 | The trace's logs button opens an empty Logs page | It opens the `app_logs` table, filtered on `trace_id`. If your logs are in another table, choose it in the Logs page's table menu; the WHERE condition stays |
 | **Live tail stopped** | A read failed while tailing. The message says why. Click **Live tail** to start again |
 
@@ -80,7 +80,7 @@ These messages appear in **Settings → GreptimeDB on this computer**.
 | Message | Cause and fix |
 | --- | --- |
 | **The GrepDash … release has no MCP server for …. Releases after 0.1.0 include one.** | **Install MCP server** downloads the server of the app's own version, and GrepDash 0.1.0 was released without one. Update GrepDash, or [run the server from source](/mcp#from-source) |
-| **GrepDash publishes no MCP server for … on ….** | Releases have the server for Windows x86_64, Linux x86_64 and macOS on Apple silicon. Elsewhere, [run it from source](/mcp#from-source) with Bun |
+| **GrepDash publishes no MCP server for … on ….** | Releases include the server for Windows (x86-64), Linux (x86-64), and macOS (Apple silicon). Elsewhere, [run it from source](/mcp#from-source) with Bun |
 | **The MCP server is in use: quit the assistants that run it, then try again** | An assistant is running the old copy, and Windows won't replace a running program. Quit it, click **Update to …** again, then restart it |
 | **Dangerous operation blocked: Forbidden `…` operation. This server is read-only; start it with --allow-write true to change data.** | The server is read-only by default, and the query writes. Start it with `--allow-write true` if you want writes. See [Safety](/mcp#safety) |
 | **… changes server state and is refused in read-only mode. Start the server with --allow-write true to allow it.** | `create_pipeline`, `delete_pipeline` and `apply_draft` need `--allow-write true` |

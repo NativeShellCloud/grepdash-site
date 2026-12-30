@@ -1,11 +1,11 @@
 ---
 title: "Import a Grafana dashboard into GrepDash"
-description: "Turn a Grafana dashboard's JSON model into GrepDash HCL: what carries over (panels, queries, variables, builder queries) and what the import lists as left out."
+description: "Convert a Grafana dashboard JSON model into GrepDash HCL: what carries over (panels, queries, variables, builder queries) and what is listed as left out."
 ---
 
 # Import from Grafana
 
-GrepDash turns a Grafana dashboard's JSON model into [dashboard HCL](/dashboards). PromQL and SQL panels carry over, and so do dashboards built with the [GreptimeDB Grafana datasource](https://github.com/GreptimeTeam/greptimedb-grafana-datasource). What can't be carried over is listed, so you know what to fix.
+GrepDash converts a Grafana dashboard's JSON model into [dashboard HCL](/dashboards). PromQL and SQL panels carry over, along with dashboards built with the [GreptimeDB Grafana datasource](https://github.com/GreptimeTeam/greptimedb-grafana-datasource). Anything that cannot be converted is listed so you know what to adjust.
 
 ## Import a dashboard {#import}
 
@@ -16,7 +16,7 @@ GrepDash turns a Grafana dashboard's JSON model into [dashboard HCL](/dashboards
 
 GrepDash saves the new dashboard in the current folder and opens it in the editor. A message reports how many panels were imported and how many were left out. Above the HCL, a list headed **Imported from Grafana. Not carried over:** names each thing that didn't make it.
 
-The HCL is yours to edit from there. The [MCP server](/mcp#tools) has the same import as the `import_grafana_dashboard` tool.
+From there, edit the HCL directly. The [MCP server](/mcp#tools) exposes the same import through the `import_grafana_dashboard` tool.
 
 ## What carries over {#carried-over}
 
@@ -25,7 +25,7 @@ The HCL is yours to edit from there. The [MCP server](/mcp#tools) has the same i
 | Grafana | GrepDash |
 | --- | --- |
 | Title, description, tags | `title`, `description`, `tags` |
-| `uid` (or the title) | The dashboard's id |
+| `uid` (or the title) | The dashboard's ID |
 | Time range, such as `now-6h` | The nearest `time_range` GrepDash offers |
 | Refresh | The nearest of `5s`, `10s`, `30s` and `1m`, or `off` |
 | Rows, collapsed rows included | `row` blocks, with `collapsed = true` and their panels |
@@ -95,7 +95,7 @@ Each variable keeps its label, **Include All option** (as `all`), multi-value se
 | Data source and ad hoc filter variables | Not needed: GrepDash queries its own connection |
 | Other variable types | Not supported |
 | Query variables GrepDash can't read | Kept as a fixed value |
-| A tables variable that names a database | Lists the dashboard's database's tables instead |
+| A tables variable that names a database | Lists tables from the active database instead |
 | Annotations | Left out |
 | Dashboard links | Left out |
 

@@ -1,11 +1,11 @@
 ---
 title: "Query builder: dashboard panels without SQL"
-description: "Describe a GrepDash panel's query with a builder block: list, aggregate and trend modes, aggregates, filter operators, time buckets and examples."
+description: "Describe GrepDash panel queries with a builder block: list, aggregate, and trend modes, aggregates, filter operators, time buckets, and examples."
 ---
 
 # Query builder
 
-A `builder` block describes a panel's query by table, columns, aggregates, grouping and filters. GrepDash writes the SQL, including the dashboard's time filter and [variables](/dashboards#variables). It follows the builder of the GreptimeDB Grafana datasource, so dashboards [imported from Grafana](/grafana-import) keep their builder queries.
+A `builder` block describes a panel query by table, columns, aggregates, grouping, and filters. GrepDash generates the SQL, including the dashboard's time filter and [variables](/dashboards#variables). It follows the GreptimeDB Grafana datasource builder, so dashboards [imported from Grafana](/grafana-import) keep their builder queries.
 
 ```hcl
 panel "cpu" {
@@ -40,7 +40,7 @@ A `builder` block takes the place of `promql`, `sql` or a `query` block. A panel
 | `group_by` | Columns that split the result into groups |
 | `filters` | Conditions that every row must meet; see [Filters](#filters) |
 | `order_by` | A list of `"column"` or `"column desc"`, or `{ column = "x", desc = true }` |
-| `limit` | The most rows; `0` (the default) means no limit |
+| `limit` | Maximum rows to return; `0` (the default) means no limit |
 | `legend` | The series names, as for any [query](/dashboards#legends) |
 
 ## Modes {#modes}
@@ -57,7 +57,7 @@ Without `mode`, GrepDash picks one:
 - aggregates on a `timeseries` or `stat` panel with `time` set: `trend`;
 - otherwise: `aggregate`.
 
-A `trend` query has no `LIMIT` unless you set one, because a limit would cut across all its series.
+A `trend` query omits `LIMIT` unless you set one, because a row limit would truncate across all series.
 
 ## Aggregates {#aggregates}
 
@@ -68,7 +68,7 @@ Write an aggregate as text, `"avg(cpu)"` or `"avg(cpu) as cpu"`, or as an object
 | `avg`, `min`, `max`, `sum`, `stddev` | The function of the same name |
 | `count` | `count(column)`, or `count(*)` without a column |
 | `count_distinct` | `count(DISTINCT column)` |
-| `p50`, `p90`, `p95`, `p99` | `approx_percentile_cont(column, 0.50)` and so on |
+| `p50`, `p90`, `p95`, `p99` | `approx_percentile_cont(column, 0.50)` (and `0.90`, `0.95`, `0.99`) |
 
 Without an alias, the result column is named `function_column`, such as `avg_cpu`, or `count` for `count(*)`.
 

@@ -1,11 +1,11 @@
 ---
 title: "GrepDash MCP server for GreptimeDB"
-description: "Install GrepDash's MCP server from Settings or a release, or run it with Bun; add it to Claude Code or a JSON config. Tools, safety, every flag, drafts."
+description: "Install GrepDash's MCP server from Settings or a release, or run it with Bun; add it to Claude Code or a JSON config. Tools, safety, flags, and drafts."
 ---
 
 # MCP server
 
-GrepDash's MCP server gives MCP clients, such as Claude Code, Claude Desktop and editors, access to GreptimeDB. It talks to the same HTTP API as the app and reuses the app's code for dashboards and tasks: an assistant can query tables, check a dashboard's HCL, import a Grafana dashboard and prepare task drafts. It is modelled on [greptimedb-mcp-server](https://github.com/GreptimeTeam/greptimedb-mcp-server).
+GrepDash's MCP server gives MCP clients—such as Claude Code, Claude Desktop, and editors—access to GreptimeDB. It uses the same HTTP API as the app and shares the app's dashboard and task logic: an assistant can query tables, validate dashboard HCL, import a Grafana dashboard, and prepare task drafts. It is modeled on [greptimedb-mcp-server](https://github.com/GreptimeTeam/greptimedb-mcp-server).
 
 The server is **read-only unless you start it with `--allow-write true`**.
 
@@ -19,20 +19,20 @@ The Settings card and the release downloads need GrepDash 0.2.0 or newer. With 0
 
 ### From the app {#from-the-app}
 
-Open **Settings → AI assistants (MCP)** and click **Install MCP server**. GrepDash downloads the server of its own version for this computer from the GitHub release, checks it against the release's `SHA256SUMS` and keeps it in the `mcp` folder of GrepDash's data folder. Nothing else on the computer changes.
+Open **Settings → AI assistants (MCP)** and click **Install MCP server**. GrepDash downloads the matching server version for your system from the GitHub release, verifies it against the release's `SHA256SUMS`, and stores it in the `mcp` folder of GrepDash's data folder. Nothing else on the computer changes.
 
-The card then shows **Installed ·** and the version, and two setups for the connection in use, each with a copy button:
+The card then shows **Installed ·** and the version, along with two setups for the active connection, each with a copy button:
 
 - **Claude Code: run in a terminal**: a `claude mcp add grepdash …` command.
 - **Claude Desktop, Cursor, VS Code: add to the MCP settings file**: an `mcpServers` entry.
 
-Both carry the connection's address, database and timezone. **Allow writes** adds `--allow-write true`; it is off by default (**Read-only: assistants can only read (recommended)**). When the connection has a username, the setup carries `GREPTIMEDB_USER` and the placeholder `<password>`: GrepDash never copies a password, so put it in by hand.
+Both carry the connection's address, database, and time zone. **Allow writes** adds `--allow-write true`; it is off by default (**Read-only: assistants can only read (recommended)**). When the connection has a username, the setup carries `GREPTIMEDB_USER` and the placeholder `<password>`: GrepDash never copies a password, so enter it by hand.
 
-When GrepDash is updated, the card says the server is older and offers **Update to** the new version. Quit the assistants that run the server first: on Windows a running server can't be replaced.
+When GrepDash is updated, the card notes that the server is older and offers **Update to** the new version. Quit any assistants running the server first: on Windows, a running binary cannot be replaced.
 
 ### From a release {#from-a-release}
 
-Each [GitHub release](https://github.com/NativeShellCloud/GrepDash/releases) from 0.2.0 on has the server for Windows (x86_64), Linux (x86_64) and macOS (Apple silicon), as `grepdash-mcp-<version>-<platform>-<arch>.tar.gz`, listed in `SHA256SUMS`. Each archive holds the one program:
+Each [GitHub release](https://github.com/NativeShellCloud/GrepDash/releases) from 0.2.0 onward includes the server for Windows (x86-64), Linux (x86-64), and macOS (Apple silicon) as `grepdash-mcp-<version>-<platform>-<arch>.tar.gz`, listed in `SHA256SUMS`. Each archive contains the single binary:
 
 ```sh
 tar -xzf grepdash-mcp-<version>-linux-x86_64.tar.gz
@@ -143,7 +143,7 @@ Add patterns with `--mask-patterns`, or turn masking off with `--mask-enabled fa
 
 ### Limits {#limits}
 
-Results are cut to the row limit and to `--max-result-bytes`, 1 MiB by default. The result says what was cut.
+Results are capped at the row limit and at `--max-result-bytes` (1 MiB by default). The result notes what was truncated.
 
 ### Audit log {#audit}
 
@@ -191,7 +191,7 @@ The flow an assistant follows:
 3. `preview_draft` runs the draft without writing: the pipeline dry run for an import, the bounded preview for an aggregation, the query for browse, anomalies and search, and the current TTL and the `ALTER` statement for retention.
 4. `apply_draft`, with the revision it previewed and `--allow-write true`, carries out an import (saves the pipeline when it changed and writes the records, once) or creates an aggregation's Flow.
 
-Browse, anomalies and search-logs drafts have nothing to apply. A retention change deletes data, so `apply_draft` refuses it and returns the statement: retention is applied only in the app, where you confirm the deletion.
+Browse, anomalies, and search-logs drafts have nothing to apply. A retention change deletes data, so `apply_draft` refuses it and returns the SQL statement instead: retention changes are applied only in the app, where you confirm the deletion.
 
 A malformed timestamp in an import's sample is reported with its record and field.
 

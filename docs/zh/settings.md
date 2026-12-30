@@ -1,6 +1,6 @@
 ---
 title: "GrepDash 设置、连接与快捷键"
-description: "GrepDash 设置：连接配置、Basic 认证和时区，供 AI 助手使用的 MCP 服务，主题，预览行数，键盘快捷键，以及数据库和连接的切换。"
+description: "GrepDash 设置：连接配置、Basic 认证与时区、AI 助手 MCP 服务、主题外观、预览行数、键盘快捷键及顶部切换器。"
 ---
 
 # 设置与快捷键
@@ -76,4 +76,4 @@ GrepDash 可以保存多个连接配置，一次使用其中一个。左侧列�
 
 ## GrepDash 在本机保存的内容 {#stored}
 
-GrepDash 在本机自己的存储里保存这些内容：连接配置（仅在你要求时保存密码）、主题、侧边栏状态和预览行数、看板和文件夹、SQL 标签页和历史、任务草稿，它安装了哪个 GreptimeDB、是否随 GrepDash 启动，以及它安装了哪个版本的 MCP 服务。这些都不会存进 GreptimeDB。GrepDash 安装的 GreptimeDB 及其数据，是 GrepDash 数据目录里的文件，见[在本机运行 GreptimeDB](/zh/local-greptimedb)。MCP 服务也一样，在其中的 `mcp` 文件夹里。
+GrepDash 在本机存储以下数据：连接配置（仅在勾选时保存密码）、主题、侧边栏状态与预览行数、看板与文件夹、SQL 标签页与历史、任务草稿，以及已安装的 GreptimeDB 版本、自启设置和 MCP 服务版本。这些内容均不会写入 GreptimeDB。由 GrepDash 安装的 GreptimeDB 及其数据存放在 GrepDash 数据目录中（见[在本机运行 GreptimeDB](/zh/local-greptimedb)），MCP 服务存放在该目录下的 `mcp` 文件夹中。

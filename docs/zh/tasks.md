@@ -28,21 +28,21 @@ description: "GrepDash 的任务模板：导入 JSON 日志、按时间聚合、
 - 右上是 **Settings**（设置）：当前选中步骤的设置，下面是它的示例输入和输出。导入任务显示的是前几条记录；其他任务显示的是进入和离开这一步的列。
 - 右下是 **Run**（运行）：查询或预览、结果，以及任务的操作按钮。
 
-每个任务的草稿保存在本机，每个任务一份，再次打开时回到你离开的地方。草稿跟随顶栏里选中的连接和数据库。想从头来过，点步骤上方的刷新按钮：**Start again from the example**。
+每个任务的草稿保存在本机（每个任务一份），再次打开时会回到上次编辑的位置，并跟随顶栏中选中的连接和数据库。如需恢复默认示例，点击步骤上方的刷新按钮：**Start again from the example**。
 
 ### 编辑步骤 {#editing-steps}
 
-- **插入**：两个步骤之间的 **Insert** 会列出这个任务可用、但还不在序列里的模块。新步骤的设置会根据到达它的字段自动填好。
-- **调整顺序**：拖动步骤的把手；或者选中步骤，用它的上移、下移按钮；或者按 `Alt+↑`、`Alt+↓`。
-- **删除**：选中一个可选步骤，点它的垃圾桶按钮。
+- **插入**：两个步骤之间的 **Insert** 会列出当前任务可用、且尚未加入序列的模块。新步骤的配置会根据上游传入的字段自动填充。
+- **调整顺序**：拖动步骤把手，或选中步骤使用上移/下移按钮，或按 `Alt+↑`、`Alt+↓`。
+- **删除**：选中可选步骤并点击垃圾桶按钮。
 
-有些步骤位置固定。第一步（记录、表或范围）总是在最前面，最后一步（目标表、结果表、行数限制或保留期）总是在最后面。必需的步骤没有垃圾桶按钮。
+部分步骤位置固定：第一步（记录、表或范围）始终在最前，最后一步（目标表、结果表、行数限制或保留期）始终在最后。必需步骤没有删除按钮。
 
-如果移动、插入或删除会让某一步排到它所需字段的来源之前，GrepDash 会拒绝这次操作，说明缺的是哪个字段，并保持原来的顺序，例如：
+如果移动、插入或删除导致某一步排在所需字段来源之前，GrepDash 会拒绝该操作，指明缺失字段并保持原顺序，例如：
 
 > Can't move Parse timestamp there: Parse timestamp needs the field time, which no step before it provides. The steps are as they were.
 
-表的列还在加载时，编辑会被暂缓：**Wait until the table's columns are available. The steps are as they were.**
+表的列尚未加载完成时，编辑会被暂缓：**Wait until the table's columns are available. The steps are as they were.**
 
 ## 导入 JSON 日志 {#import-json-logs}
 
@@ -55,13 +55,13 @@ description: "GrepDash 的任务模板：导入 JSON 日志、按时间聚合、
 | **Parse timestamp**（解析时间戳） | 作为时间索引的字段及其格式：RFC 3339，或以秒、毫秒、微秒、纳秒为单位的 Unix 时间 |
 | **Target table**（目标表） | 写入哪张表（默认 `imported_logs`），以及 **Save the pipeline as**（pipeline 保存名），默认为 `import_<table>`。以 `greptime_` 开头的名字是保留名 |
 
-你编辑时，GrepDash 会实时映射记录，并在右边显示映射后的行。放不进去的值会列出来，附带记录序号、字段和原因，例如 `latency_ms: "fast" is not a number`。在旁边输入修正值，点 **Apply**：修改会直接写回记录本身。
+编辑过程中，GrepDash 会实时映射记录并在右侧显示结果行。类型不匹配的值会逐条列出，附带记录序号、字段名和原因，例如 `latency_ms: "fast" is not a number`。在旁边输入修正值并点击 **Apply**，改动会直接写回原始记录。
 
-没有 **Parse timestamp** 这一步时，GreptimeDB 会自动加一个 `greptime_timestamp` 列。
+没有 **Parse timestamp** 这一步时，GreptimeDB 会自动添加 `greptime_timestamp` 列。
 
-**Preview** 把生成的 pipeline 和记录发给 GreptimeDB 的 pipeline dry run，显示将要写入的行。不会写入任何数据。
+**Preview** 将生成的 pipeline 和记录发送至 GreptimeDB 的 pipeline dry run，展示将要写入的行，不会写入任何数据。
 
-对当前步骤做过预览、并且没有问题之后，**Write these records** 才可用。它先保存生成的 pipeline（仅在有变化时），再通过这个 pipeline 把记录一次性写入。每个修订只写一次；想再写一次，先改动某个步骤。
+对当前步骤完成预览且无错误后，**Write these records** 才可用。它会先保存生成的 pipeline（仅在有变更时），再通过该 pipeline 一次性写入记录。每个修订仅写入一次；如需再次写入，需先修改某个步骤。
 
 写入之后，**Open target table** 会在 **Data → Tables** 里打开这张表，**Write more with this pipeline** 会打开 **Data → Write** 并选好这个 pipeline。
 
@@ -137,7 +137,7 @@ description: "GrepDash 的任务模板：导入 JSON 日志、按时间聚合、
 
 步骤：**Table or database** → **Keep data for**。
 
-- **Table or database**：**One table**（单张表）或 **Whole database**（整个数据库）。表自己的保留期优先于所在数据库的保留期。表没有设置时跟随数据库；两者都没设置时，数据永久保留。
+- **Table or database**：**One table**（单张表）或 **Whole database**（整个数据库）。表自身的保留期优先于所属数据库的保留期；表未单独设置时继承数据库策略；两者均未设置时数据永久保留。
 - **Keep data for**：`1d`、`7d`、`30d`、`90d`、`365d`、`forever`，或者 **follow database**（跟随数据库，用于表）/ **unset**（取消设置，用于数据库）。**Or a duration** 可以填自定义时长，例如 `12h`、`2w` 或 `1h 30m`。GrepDash 不会设置 `instant`。
 
 选好目标后，GrepDash 会用 `SHOW CREATE TABLE` 或 `SHOW CREATE DATABASE` 读取它当前的保留期并显示出来。**Check again** 重新读取。GrepDash 将要执行的语句显示在 **The change** 下面：`ALTER TABLE … SET 'ttl' = '…'`，或 `UNSET 'ttl'`。

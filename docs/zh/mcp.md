@@ -19,20 +19,20 @@ GrepDash 的 MCP 服务让 Claude Code、Claude Desktop、编辑器等 MCP 客�
 
 ### 在应用里安装 {#from-the-app}
 
-打开 **Settings → AI assistants (MCP)**，点 **Install MCP server**。GrepDash 从 GitHub 发布页下载与自身版本相同、适合这台电脑的服务，用发布页的 `SHA256SUMS` 校验，然后放在 GrepDash 数据目录的 `mcp` 文件夹里。电脑上的其他东西都不会改动。
+打开 **Settings → AI assistants (MCP)** 并点击 **Install MCP server**。GrepDash 会从 GitHub 发布页下载与当前应用版本一致、适配本机的服务端程序，用发布页的 `SHA256SUMS` 校验后存放到 GrepDash 数据目录的 `mcp` 文件夹中，不会改动本机其他文件。
 
-之后卡片显示 **Installed ·** 和版本号，并针对当前连接给出两份配置，各带一个复制按钮：
+随后卡片会显示 **Installed ·** 和版本号，并针对当前连接生成两份配置（各附复制按钮）：
 
 - **Claude Code: run in a terminal**：一条 `claude mcp add grepdash …` 命令。
 - **Claude Desktop, Cursor, VS Code: add to the MCP settings file**：一段 `mcpServers` 配置。
 
-两份配置都带上连接的地址、数据库和时区。打开 **Allow writes** 会加上 `--allow-write true`；默认关闭（**Read-only: assistants can only read (recommended)**）。如果连接设置了用户名，配置里会有 `GREPTIMEDB_USER` 和占位符 `<password>`：GrepDash 从不复制密码，请自己填上。
+两份配置均包含当前连接的地址、数据库和时区。开启 **Allow writes** 会附加 `--allow-write true`；默认关闭（**Read-only: assistants can only read (recommended)**）。若连接配置了用户名，生成的配置会包含 `GREPTIMEDB_USER` 和 `<password>` 占位符：GrepDash 从不复制密码，需手动填入。
 
-GrepDash 升级后，卡片会提示服务版本较旧，并提供 **Update to** 新版本。先退出正在运行该服务的助手：在 Windows 上，运行中的服务无法被替换。
+升级 GrepDash 后，卡片会提示服务端版本较旧并提供 **Update to** 新版本。更新前请先退出正在运行该服务的助手：在 Windows 上，运行中的可执行文件无法被覆盖。
 
 ### 从发布页下载 {#from-a-release}
 
-从 0.2.0 起，每个 [GitHub 发布](https://github.com/NativeShellCloud/GrepDash/releases)都附带 Windows（x86_64）、Linux（x86_64）和 macOS（Apple 芯片）版的服务，文件名为 `grepdash-mcp-<版本>-<平台>-<架构>.tar.gz`，并列在 `SHA256SUMS` 里。每个压缩包里只有这一个程序：
+从 0.2.0 起，每个 [GitHub 发布](https://github.com/NativeShellCloud/GrepDash/releases)均附带 Windows（x86-64）、Linux（x86-64）和 macOS（Apple 芯片）版的服务端程序，文件名为 `grepdash-mcp-<版本>-<平台>-<架构>.tar.gz`，并列于 `SHA256SUMS` 中。每个压缩包仅包含单个可执行文件：
 
 ```sh
 tar -xzf grepdash-mcp-<版本>-linux-x86_64.tar.gz
@@ -49,7 +49,7 @@ cd GrepDash
 bun mcp/server.ts --help
 ```
 
-下文示例里运行 `grepdash-mcp` 的地方，换成 `bun /path/to/GrepDash/mcp/server.ts`，路径用你克隆的仓库的绝对路径。
+下文示例中运行 `grepdash-mcp` 的位置，可替换为 `bun /path/to/GrepDash/mcp/server.ts`（使用仓库克隆的绝对路径）。
 
 `--help` 会列出所有选项。
 
@@ -143,7 +143,7 @@ Dangerous operation blocked: Forbidden `INSERT` operation. This server is read-o
 
 ### 结果限制 {#limits}
 
-结果会按行数限制和 `--max-result-bytes`（默认 1 MiB）截断，并注明截掉了什么。
+结果达到行数上限或 `--max-result-bytes`（默认 1 MiB）时会被截断，并在末尾注明截断情况。
 
 ### 审计日志 {#audit}
 
@@ -191,7 +191,7 @@ AI 助手的使用流程：
 3. 用 `preview_draft` 执行草稿但不写入：导入任务做 pipeline dry run，聚合任务做有边界的预览，浏览、找异常和搜日志任务执行查询，保留期任务显示当前 TTL 和 `ALTER` 语句。
 4. 用 `apply_draft` 执行，需带上预览过的修订号并以 `--allow-write true` 运行：对导入任务，保存 pipeline（有变化时）并写入记录，只写一次；对聚合任务，创建 Flow。
 
-浏览、找异常和搜日志的草稿没有可执行的操作。修改保留期会删除数据，所以 `apply_draft` 会拒绝它，只返回语句：保留期只能在应用里修改，并由你确认删除。
+浏览、找异常和搜日志的草稿无需执行写入。修改保留期会删除数据，因此 `apply_draft` 会拒绝执行并仅返回 SQL 语句：保留期只能在应用内确认后修改。
 
 导入样本里格式不对的时间戳，会连同所在记录和字段一起报告。
 

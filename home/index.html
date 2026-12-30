@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GrepDash — a desktop app for GreptimeDB metrics, logs and traces</title>
-<meta name="description" content="GrepDash is a free desktop app for GreptimeDB: dashboards written in HCL, metrics, logs and traces, and data tasks that preview before they write. For Windows, macOS and Linux. Unofficial.">
+<title>GrepDash — Desktop app for GreptimeDB metrics, logs, and traces</title>
+<meta name="description" content="GrepDash is an unofficial desktop app for GreptimeDB: HCL dashboards, metrics, logs, traces, and data tasks that preview before writing. For Windows, macOS, and Linux.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nativeshellcloud.github.io/grepdash-site/">
 <link rel="alternate" hreflang="en" href="https://nativeshellcloud.github.io/grepdash-site/">
@@ -19,19 +19,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GrepDash">
 <meta property="og:url" content="https://nativeshellcloud.github.io/grepdash-site/">
-<meta property="og:title" content="GrepDash — a desktop app for GreptimeDB">
-<meta property="og:description" content="Dashboards written in HCL, metrics, logs and traces, and data tasks that preview before they write. Free, for Windows, macOS and Linux.">
+<meta property="og:title" content="GrepDash — Desktop app for GreptimeDB">
+<meta property="og:description" content="HCL dashboards, metrics, logs, traces, and data tasks that preview before writing. For Windows, macOS, and Linux.">
 <meta property="og:image" content="https://nativeshellcloud.github.io/grepdash-site/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The GrepDash window: a dashboard of GreptimeDB metrics with its HCL source beside it">
+<meta property="og:image:alt" content="GrepDash window showing a GreptimeDB metrics dashboard alongside its HCL source">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GrepDash — a desktop app for GreptimeDB">
-<meta name="twitter:description" content="Dashboards written in HCL, metrics, logs and traces, and data tasks that preview before they write. Free, for Windows, macOS and Linux.">
+<meta name="twitter:title" content="GrepDash — Desktop app for GreptimeDB">
+<meta name="twitter:description" content="HCL dashboards, metrics, logs, traces, and data tasks that preview before writing. For Windows, macOS, and Linux.">
 <meta name="twitter:image" content="https://nativeshellcloud.github.io/grepdash-site/og-image.png">
-<meta name="twitter:image:alt" content="The GrepDash window: a dashboard of GreptimeDB metrics with its HCL source beside it">
+<meta name="twitter:image:alt" content="GrepDash window showing a GreptimeDB metrics dashboard alongside its HCL source">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,7 +56,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://nativeshellcloud.github.io/grepdash-site/#software",
       "name": "GrepDash",
-      "description": "An unofficial desktop workspace for GreptimeDB: dashboards as HCL, metrics, logs, traces, data tasks and an MCP server.",
+      "description": "Unofficial desktop workspace for GreptimeDB: HCL dashboards, metrics, logs, traces, data tasks, and an MCP server.",
       "url": "https://nativeshellcloud.github.io/grepdash-site/",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows (x86-64), macOS (Apple silicon), Linux (x86-64)",
@@ -68,13 +68,13 @@
       "codeRepository": "https://github.com/NativeShellCloud/GrepDash",
       "image": "https://nativeshellcloud.github.io/grepdash-site/og-image.png",
       "featureList": [
-        "Dashboards written in HCL, with panels you drag and resize into place, variables, Grafana-style macros and a query builder",
+        "HCL dashboards with drag-and-resize panels, variables, Grafana-style macros, and a query builder",
         "Import Grafana dashboard JSON",
-        "PromQL metrics explorer, log search with live tail, trace waterfall and service map",
-        "Task templates that preview with a dry run before they write: import JSON logs, aggregate over time, find anomalies, search logs, set data retention",
-        "Tables, SQL, line protocol and log writes, pipelines and flows",
-        "Install and start a local GreptimeDB from the app",
-        "An MCP server for AI agents, installed from Settings, read-only by default"
+        "PromQL metrics explorer, log search with live tail, trace waterfall, and service map",
+        "Task templates with dry-run previews before writing: import JSON logs, aggregate over time, browse a table, find anomalies, search logs, and set data retention",
+        "Tables, SQL editor, line-protocol and log writes, pipelines, and flows",
+        "Download and run a local GreptimeDB standalone instance from the app",
+        "MCP server for AI agents, installed from Settings and read-only by default"
       ],
       "author": { "@type": "Person", "name": "JetSquirrel", "url": "https://github.com/JetSquirrel" },
       "publisher": { "@id": "https://nativeshellcloud.github.io/grepdash-site/#organization" }
@@ -83,12 +83,12 @@
       "@type": "FAQPage",
       "@id": "https://nativeshellcloud.github.io/grepdash-site/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "Is GrepDash made by Greptime?", "acceptedAnswer": { "@type": "Answer", "text": "No. GrepDash is a community project. It is not made by, endorsed by or affiliated with Greptime. It talks to GreptimeDB over the same HTTP API as the official dashboard." } },
-        { "@type": "Question", "name": "What does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Nothing. The downloads are free and the source code is on GitHub." } },
-        { "@type": "Question", "name": "Which systems does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "Windows on x86-64, macOS on Apple silicon, and Linux on x86-64. The app also runs in a browser when you build it from source, but only the desktop packages are published." } },
-        { "@type": "Question", "name": "Does it send my data anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "GrepDash connects to the GreptimeDB addresses you enter. When you ask it to install GreptimeDB, it downloads the release from GitHub. It has no account, no telemetry and no analytics." } },
-        { "@type": "Question", "name": "macOS says the app can't be opened. What do I do?", "acceptedAnswer": { "@type": "Answer", "text": "The macOS build is signed ad hoc and not notarized. Control-click the app and choose Open, or open it from System Settings, Privacy & Security, Open Anyway. You only do this once." } },
-        { "@type": "Question", "name": "Does it replace the official GreptimeDB dashboard?", "acceptedAnswer": { "@type": "Answer", "text": "It covers what the official dashboard does for day-to-day work: SQL and PromQL queries, logs, traces, writing data, pipelines and flows. It adds dashboards as code, task templates and an MCP server." } }
+        { "@type": "Question", "name": "Is GrepDash made by Greptime?", "acceptedAnswer": { "@type": "Answer", "text": "No. GrepDash is a community project—not made by, endorsed by, or affiliated with Greptime. It talks to GreptimeDB over the same HTTP API as the official dashboard." } },
+        { "@type": "Question", "name": "What does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Nothing. Desktop builds and source code are published on GitHub at no cost." } },
+        { "@type": "Question", "name": "Which systems does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "Windows (x86-64), macOS (Apple silicon), and Linux (x86-64). The app can also run in a browser when built from source, but only desktop packages are published." } },
+        { "@type": "Question", "name": "Does it send my data anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "GrepDash connects only to the GreptimeDB addresses you configure. When you ask it to install GreptimeDB, it downloads the release from GitHub. It has no accounts, no telemetry, and no analytics." } },
+        { "@type": "Question", "name": "macOS says the app can't be opened. What do I do?", "acceptedAnswer": { "@type": "Answer", "text": "The macOS build is ad hoc signed and not notarized. Control-click the app and choose Open, or allow it under System Settings, Privacy & Security, Open Anyway. You only need to do this once." } },
+        { "@type": "Question", "name": "Does it replace the official GreptimeDB dashboard?", "acceptedAnswer": { "@type": "Answer", "text": "It covers day-to-day work from the official dashboard: SQL and PromQL queries, logs, traces, data writes, pipelines, and flows. It adds dashboards as code, task templates, and an MCP server." } }
       ]
     }
   ]
@@ -119,10 +119,10 @@
       <span class="line">One window for GreptimeDB.</span>
       <svg class="wave" viewBox="0 0 240 70" aria-hidden="true"><path class="ink" d="M8 58c26-8 36-48 62-48s38 44 66 44c22 0 36-14 42-28 4-10-2-18-10-14"/><path class="foam" d="M128 60c26 6 56 2 76-16"/></svg>
     </h1>
-    <p class="lede">GrepDash is a desktop app for GreptimeDB. Write dashboards as code, follow a request from metric to log to trace, and change data with a preview first.</p>
+    <p class="lede">GrepDash is a desktop app for GreptimeDB. Write dashboards as code, follow a request from metric to log to trace, and preview data changes before writing.</p>
     <div class="get">
       <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>Download GrepDash</span></a>
-      <p class="get-note"><span data-download-note>Version {{VERSION}} for Windows, macOS and Linux.</span> <a href="https://github.com/NativeShellCloud/GrepDash/releases/latest">All downloads</a>. Free and unofficial.</p>
+      <p class="get-note"><span data-download-note>Version {{VERSION}} for Windows, macOS, and Linux.</span> <a href="https://github.com/NativeShellCloud/GrepDash/releases/latest">All downloads</a>. Unofficial community project.</p>
     </div>
   </div>
 
@@ -290,9 +290,9 @@ dashboard "service-overview" {
       <span class="sr-only" role="status" aria-live="polite" data-announce></span>
     </div>
 
-    <p class="demo-caption" data-caption="dash">Drag a panel by its grip to move it, pick hosts in the variable bar, or add a panel. Then switch to <b>Code</b>: the HCL has followed. Sample data.</p>
-    <p class="demo-caption" data-caption="task" hidden>Select a step to see its settings and sample rows. Try <b>Move up</b> on <b>Parse timestamp</b>, then <b>Preview</b>. Sample data.</p>
-    <p class="demo-caption" data-caption="mcp" hidden>An agent reads GreptimeDB through GrepDash's MCP server. Writes are refused unless you start the server with <code>--allow-write true</code>. A sample session.</p>
+    <p class="demo-caption" data-caption="dash">Drag a panel by its grip to move it, pick hosts in the variable bar, or add a panel. Switch to <b>Code</b> to see the updated HCL. Sample data.</p>
+    <p class="demo-caption" data-caption="task" hidden>Select a step to inspect its settings and sample rows. Try <b>Move up</b> on <b>Parse timestamp</b>, then click <b>Preview</b>. Sample data.</p>
+    <p class="demo-caption" data-caption="mcp" hidden>An agent queries GreptimeDB through GrepDash's MCP server. Writes are refused unless started with <code>--allow-write true</code>. Sample session.</p>
   </div>
 </header>
 
@@ -301,23 +301,23 @@ dashboard "service-overview" {
     <div class="wrap">
       <div class="section-head">
         <h2>Three signals in one place</h2>
-        <p>GreptimeDB keeps metrics, logs and traces in one database. GrepDash reads them in one app, and links one to the next.</p>
+        <p>GreptimeDB stores metrics, logs, and traces in one database. GrepDash reads them in one app and links across them.</p>
       </div>
       <div class="signals">
         <div class="signal">
           <figure aria-hidden="true"><svg viewBox="0 0 300 110" preserveAspectRatio="none"><path d="M0 80 C30 78 40 60 70 64 S120 84 150 70 S200 30 230 36 S280 58 300 50" fill="none" stroke="#1d6b55" stroke-width="2.5"/><path d="M0 92 C40 90 70 86 110 90 S190 80 230 84 S280 88 300 86" fill="none" stroke="#6fd6b9" stroke-width="2.5"/></svg></figure>
           <h3>Metrics</h3>
-          <p>Run PromQL over a time range. The explorer lists metric-engine names and every table with numeric fields. The label browser adds matchers for you. Each series shows its last, min, max and mean.</p>
+          <p>Run PromQL over any time range. The explorer lists metric-engine names and tables with numeric fields, and the label browser inserts matchers. Each series reports last, min, max, and mean.</p>
         </div>
         <div class="signal">
           <figure aria-hidden="true"><div class="mini-logs"><div><span class="lv-info">info</span>GET /api/users 200</div><div><span class="lv-error">error</span>POST /api/orders 500: db timeout</div><div><span class="lv-warn">warn</span>queue depth 1200 above threshold</div><div><span class="lv-info">info</span>GET /health 200</div></div></figure>
           <h3>Logs</h3>
-          <p>Read any table as logs. GrepDash finds the time, level, message and trace columns by name. Search messages, add a SQL <code>WHERE</code>, follow live, and jump from a line to its trace.</p>
+          <p>Read any table as logs. GrepDash detects time, level, message, and trace columns by name. Search messages, filter with SQL <code>WHERE</code>, follow live, and jump from a log line to its trace.</p>
         </div>
         <div class="signal">
           <figure aria-hidden="true"><svg viewBox="0 0 300 110"><g fill="#1d6b55"><rect x="0" y="8" width="290" height="12" rx="3"/></g><g fill="#6fd6b9"><rect x="30" y="30" width="150" height="12" rx="3"/><rect x="60" y="52" width="70" height="12" rx="3"/><rect x="190" y="30" width="90" height="12" rx="3"/></g><g fill="#c8372d"><rect x="132" y="74" width="46" height="12" rx="3"/></g></svg></figure>
           <h3>Traces</h3>
-          <p>Search <code>opentelemetry_traces</code> by service, operation, duration, status and attributes. Read the waterfall with its critical path, see the service map, and open the trace's logs.</p>
+          <p>Search <code>opentelemetry_traces</code> by service, operation, duration, status, and attributes. Inspect the waterfall with its critical path, view the service map, and open the trace's logs.</p>
         </div>
       </div>
     </div>
@@ -328,7 +328,7 @@ dashboard "service-overview" {
       <div>
         <div class="section-head">
           <h2>Dashboards you can read in a review</h2>
-          <p>A GrepDash dashboard is a short HCL file. Drag its panels into place and the HCL follows, or edit the HCL itself. Problems are listed by line before you save.</p>
+          <p>A GrepDash dashboard is a plain HCL file. Drag panels into place and the HCL updates, or edit the HCL directly. Errors are reported by line before you save.</p>
         </div>
 <pre class="code"><code><span class="k">panel</span> <span class="s">"cpu"</span> {
   type = <span class="s">"timeseries"</span>
@@ -344,15 +344,15 @@ dashboard "service-overview" {
       </div>
       <dl class="facts">
         <dt>PromQL, SQL, or no query language</dt>
-        <dd>Write a panel's query in PromQL or SQL, or describe it with a <code>builder</code> block and let GrepDash write the SQL, time filter included.</dd>
+        <dd>Write panel queries in PromQL or SQL, or describe them with a <code>builder</code> block and let GrepDash generate the SQL, time filter included.</dd>
         <dt>Variables and macros</dt>
-        <dd>Variables can list values, databases, tables, columns or a column's values, with multi-select and All. SQL takes Grafana-style macros such as <code>$__timeFilter(ts)</code>, including the GreptimeDB Grafana datasource's.</dd>
+        <dd>Variables can list static values, databases, tables, columns, or distinct column values, with multi-select and All. SQL supports Grafana-style macros such as <code>$__timeFilter(ts)</code>, including GreptimeDB Grafana datasource macros.</dd>
         <dt>Bring your Grafana dashboards</dt>
-        <dd>Paste a dashboard's JSON model. GrepDash writes the HCL and lists what it could not carry over, such as Loki queries or plugin panels.</dd>
+        <dd>Paste a dashboard's JSON model. GrepDash generates the HCL and lists anything it could not convert, such as Loki queries or plugin panels.</dd>
         <dt>Drag, or type</dt>
-        <dd>In <b>Graph</b> view, drag a panel to move it, its corner to resize it, or remove it; each change is written into the HCL as a small edit that keeps your comments. <b>Undo</b> steps back. <b>Code</b> view is the HCL.</dd>
+        <dd>In <b>Graph</b> view, drag a panel to move it, drag its bottom-right corner to resize it, or remove it; each change updates the HCL as a targeted edit that preserves your comments. <b>Undo</b> steps back through changes. <b>Code</b> view shows the HCL.</dd>
         <dt>Folders</dt>
-        <dd>Keep dashboards in nested folders and move them with one button.</dd>
+        <dd>Organize dashboards in nested folders and move them from the list.</dd>
         <dd><a class="more" href="/grepdash-site/docs/dashboards">Read the dashboard reference</a></dd>
       </dl>
     </div>
@@ -361,20 +361,20 @@ dashboard "service-overview" {
   <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>Change data with a preview first</h2>
-        <p>Start a task from a template. Every task runs the same way, and only the last step writes.</p>
+        <h2>Preview before changing data</h2>
+        <p>Start a task from a template. Every task follows the same flow, and only the final action writes.</p>
       </div>
       <ol class="steps">
         <li><h3>Pick a task</h3><p>Choose a template. Its steps appear as a connected sequence.</p></li>
-        <li><h3>Edit the steps</h3><p>Each step shows its settings and its sample input and output. Insert, reorder or remove steps. A move that would break a step is refused and names the missing field.</p></li>
-        <li><h3>Preview</h3><p>Imports use GreptimeDB's pipeline dry run; the others run a bounded query. Previewing writes nothing.</p></li>
-        <li><h3>Write, once</h3><p>Then one action writes: <b>Write these records</b>, <b>Create continuous aggregation</b>, or <b>Apply retention</b> after a confirmation that says what will be deleted.</p></li>
+        <li><h3>Edit the steps</h3><p>Each step shows its settings alongside sample input and output. Insert, reorder, or remove steps. Any move that would break a downstream step is refused, naming the missing field.</p></li>
+        <li><h3>Preview</h3><p>Imports use GreptimeDB's pipeline dry run; other tasks run a bounded query. Previewing writes nothing.</p></li>
+        <li><h3>Write, once</h3><p>One final action writes: <b>Write these records</b>, <b>Create continuous aggregation</b>, or <b>Apply retention</b> after a confirmation listing what will be deleted.</p></li>
       </ol>
       <ul class="templates">
-        <li><b>Import JSON logs</b>Paste or open records, map fields, parse the time, choose the table.</li>
+        <li><b>Import JSON logs</b>Paste or open records, map fields, parse timestamps, and pick the target table.</li>
         <li><b>Aggregate over time</b>Bucket a metric by window and keep it current with a Flow.</li>
         <li><b>Browse a table</b>Choose columns and filters, then continue in SQL.</li>
-        <li><b>Find anomalies</b>Score a column per series with MAD, z-score or IQR fences.</li>
+        <li><b>Find anomalies</b>Score a column per series with MAD, z-score, or IQR fences.</li>
         <li><b>Search logs</b>Whole words with <code>matches_term</code>, or substrings with <code>LIKE</code>.</li>
         <li><b>Set data retention</b>Read a table's or database's TTL, then set or unset it.</li>
       </ul>
@@ -387,7 +387,7 @@ dashboard "service-overview" {
       <div>
         <div class="section-head">
           <h2>Give your agent the same view</h2>
-          <p>GrepDash's MCP server lets Claude Code, Claude Desktop and editors query GreptimeDB, check dashboards and draft tasks. Install it from <b>Settings → AI assistants (MCP)</b>, then copy the setup the card writes for your connection.</p>
+          <p>GrepDash's MCP server lets Claude Code, Claude Desktop, and editors query GreptimeDB, validate dashboards, and draft tasks. Install it from <b>Settings → AI assistants (MCP)</b> and copy the generated configuration for your active connection.</p>
         </div>
 <pre class="code"><code><span class="c"># Settings → AI assistants (MCP) → Install MCP server, then:</span>
 claude mcp add grepdash -- /path/to/grepdash-mcp \
@@ -396,11 +396,11 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
       </div>
       <div>
         <ul class="tools">
-          <li><b>Read-only by default.</b>Only SELECT, WITH, SHOW, DESC, EXPLAIN and TQL run until you start it with <code>--allow-write true</code>.</li>
-          <li><b>Masked.</b>Values in columns that look like passwords, tokens or card numbers show as <code>******</code>.</li>
-          <li><b>Bounded.</b>Results stop at the row limit and at 1 MiB, and say what was cut.</li>
+          <li><b>Read-only by default.</b>Only SELECT, WITH, SHOW, DESC, EXPLAIN, and TQL run until started with <code>--allow-write true</code>.</li>
+          <li><b>Masked.</b>Columns whose names resemble passwords, tokens, or card numbers render as <code>******</code>.</li>
+          <li><b>Bounded.</b>Results stop at the row limit or 1 MiB and report what was truncated.</li>
           <li><b>Audited.</b>Each tool call is logged to stderr.</li>
-          <li><b>Tools.</b>SQL, PromQL, range queries, table descriptions, EXPLAIN, pipelines, dashboard validation, Grafana import and task drafts.</li>
+          <li><b>Tools.</b>SQL, PromQL, range queries, table schemas, EXPLAIN, pipelines, dashboard validation, Grafana import, and task drafts.</li>
         </ul>
       </div>
     </div>
@@ -410,14 +410,14 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
     <div class="wrap split">
       <div class="section-head">
         <h2>No GreptimeDB yet?</h2>
-        <p>If nothing answers on <code>localhost</code>, GrepDash offers to set one up. It downloads the latest official release for your system, checks its SHA-256, unpacks it into the app's data folder and starts it standalone. Nothing is installed system-wide.</p>
+        <p>If nothing answers on <code>localhost</code>, GrepDash offers to set one up. It downloads the latest official release for your system, verifies its SHA-256, unpacks it into the app's data folder, and starts it standalone—nothing is installed system-wide.</p>
         <a class="more" href="/grepdash-site/docs/local-greptimedb">Run GreptimeDB on this computer</a>
       </div>
       <dl class="facts">
         <dt>Already have one?</dt>
-        <dd>A <code>greptime</code> on your <code>PATH</code> is offered first, and a GreptimeDB already answering on port 4000 is used as it is.</dd>
+        <dd>A <code>greptime</code> binary on your <code>PATH</code> is offered first, and a GreptimeDB instance already listening on port 4000 is used as is.</dd>
         <dt>Several servers</dt>
-        <dd>Keep a connection per server, each with its URL, database, Basic auth and time zone. Switch from the top bar. Passwords are kept only when you ask.</dd>
+        <dd>Save a profile per server with its URL, database, Basic auth, and time zone, and switch from the top bar. Passwords are stored only when you opt in.</dd>
       </dl>
     </div>
   </section>
@@ -426,12 +426,12 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
     <div class="wrap">
       <div class="section-head"><h2>Questions</h2></div>
       <div class="faq">
-        <details><summary>Is GrepDash made by Greptime?</summary><p>No. GrepDash is a community project. It is not made by, endorsed by or affiliated with Greptime. It talks to GreptimeDB over the same HTTP API as the official dashboard.</p></details>
-        <details><summary>What does it cost?</summary><p>Nothing. The downloads are free and the source code is on GitHub.</p></details>
-        <details><summary>Which systems does it run on?</summary><p>Windows on x86-64, macOS on Apple silicon, and Linux on x86-64. The app also runs in a browser when you build it from source, but only the desktop packages are published.</p></details>
-        <details><summary>Does it send my data anywhere?</summary><p>GrepDash connects to the GreptimeDB addresses you enter. When you ask it to install GreptimeDB, it downloads the release from GitHub. It has no account, no telemetry and no analytics.</p></details>
-        <details><summary>macOS says the app can't be opened. What do I do?</summary><p>The macOS build is signed ad hoc and not notarized. Control-click the app and choose Open, or open it from System Settings, Privacy &amp; Security, Open Anyway. You only do this once.</p></details>
-        <details><summary>Does it replace the official GreptimeDB dashboard?</summary><p>It covers what the official dashboard does for day-to-day work: SQL and PromQL queries, logs, traces, writing data, pipelines and flows. It adds dashboards as code, task templates and an MCP server.</p></details>
+        <details><summary>Is GrepDash made by Greptime?</summary><p>No. GrepDash is a community project—not made by, endorsed by, or affiliated with Greptime. It talks to GreptimeDB over the same HTTP API as the official dashboard.</p></details>
+        <details><summary>What does it cost?</summary><p>Nothing. Desktop builds and source code are published on GitHub at no cost.</p></details>
+        <details><summary>Which systems does it run on?</summary><p>Windows (x86-64), macOS (Apple silicon), and Linux (x86-64). The app can also run in a browser when built from source, but only desktop packages are published.</p></details>
+        <details><summary>Does it send my data anywhere?</summary><p>GrepDash connects only to the GreptimeDB addresses you configure. When you ask it to install GreptimeDB, it downloads the release from GitHub. It has no accounts, no telemetry, and no analytics.</p></details>
+        <details><summary>macOS says the app can't be opened. What do I do?</summary><p>The macOS build is ad hoc signed and not notarized. Control-click the app and choose Open, or allow it under System Settings, Privacy &amp; Security, Open Anyway. You only need to do this once.</p></details>
+        <details><summary>Does it replace the official GreptimeDB dashboard?</summary><p>It covers day-to-day work from the official dashboard: SQL and PromQL queries, logs, traces, data writes, pipelines, and flows. It adds dashboards as code, task templates, and an MCP server.</p></details>
       </div>
     </div>
   </section>
@@ -440,7 +440,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
     <div class="wrap">
       <div class="section-head">
         <h2>Point it at your GreptimeDB</h2>
-        <p>Download the app, enter your server's address, and open a dashboard.</p>
+        <p>Download the app, enter your server address, and open a dashboard.</p>
       </div>
       <div class="get">
         <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>Download GrepDash</span></a>
@@ -452,7 +452,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
 
 <footer>
   <div class="wrap">
-    <p>GrepDash is a community project. It is not made by, endorsed by or affiliated with Greptime. GreptimeDB is a trademark of its owner.</p>
+    <p>GrepDash is a community project—not made by, endorsed by, or affiliated with Greptime. GreptimeDB is a trademark of its owner.</p>
     <nav aria-label="Footer">
       <a href="/grepdash-site/docs/">Docs</a>
       <a href="https://github.com/NativeShellCloud/GrepDash">GitHub</a>
