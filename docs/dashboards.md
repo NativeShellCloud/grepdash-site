@@ -1,11 +1,11 @@
 ---
 title: "GrepDash dashboards in HCL: format reference"
-description: "Write GrepDash dashboards as HCL: dashboard, variable, row and panel blocks, panel types, macros, variables, folders, and the editor that drags panels."
+description: "Write GrepDash dashboards in HCL: dashboard, variable, row, and panel blocks, panel types, macros, variables, folders, and the drag-and-resize editor."
 ---
 
 # Dashboards in HCL
 
-A GrepDash dashboard is a block of HCL text: a `dashboard` block with variables and rows of panels, each panel with PromQL or SQL. The HCL is the dashboard. You edit it as text, or drag its panels into place and let GrepDash write the change into the HCL. You can copy it, keep it in a repository, or have an AI assistant write it and [check it](/mcp#tools).
+A GrepDash dashboard is an HCL document: a `dashboard` block containing variables and rows of panels, each backed by PromQL, SQL, or a query builder. The HCL is the source of truth. Edit it as text, or drag panels into place and let GrepDash update the HCL. Copy it, version it in Git, or have an AI assistant draft and [validate it](/mcp#tools).
 
 ```hcl
 dashboard "service-overview" {
@@ -58,17 +58,17 @@ Strings are taken as written. `${host}` inside a string is a [GrepDash variable]
 
 ## The dashboard block {#dashboard}
 
-Each dashboard has exactly one `dashboard` block. Its label is the dashboard's id.
+Each dashboard has exactly one `dashboard` block. Its label is the dashboard's ID.
 
 | Attribute | Default | Meaning |
 | --- | --- | --- |
 | `title` | the label | Shown in the list and above the panels |
 | `description` | none | Shown in the list |
-| `tags` | none | A list of strings, shown in the list |
+| `tags` | none | A list of strings shown in the list |
 | `time_range` | `"1h"` | One of `5m`, `15m`, `30m`, `1h`, `3h`, `6h`, `12h`, `24h`, `2d`, `7d`, `30d` |
 | `refresh` | `"off"` | One of `off`, `5s`, `10s`, `30s`, `1m` |
 
-Inside it go `variable`, `row` and `panel` blocks. Panels outside a row are shown first, in a row without a title.
+Inside it go `variable`, `row`, and `panel` blocks. Panels outside a row appear first, in an untitled row.
 
 ## Rows {#rows}
 
@@ -85,17 +85,17 @@ Panels fill a row from left to right on a 24-column grid and wrap to the next li
 
 ## Panels {#panels}
 
-A panel's label is its id. Ids must be unique in the dashboard.
+A panel's label is its ID. IDs must be unique within a dashboard.
 
 | Attribute | Default | Meaning |
 | --- | --- | --- |
-| `title` | the id, with `_` and `-` read as spaces | Shown at the top of the panel |
-| `type` | `"timeseries"` | `timeseries`, `stat`, `table`, `logs`, `bar` or `text` |
+| `title` | the ID, with `_` and `-` replaced by spaces | Shown at the top of the panel |
+| `type` | `"timeseries"` | `timeseries`, `stat`, `table`, `logs`, `bar`, or `text` |
 | `width` | 12 (stat: 6) | Columns of 24, from 1 to 24 |
-| `height` | 8 (stat: 4) | Rows of 30 points, from 2 to 40 |
+| `height` | 8 (stat: 4) | Grid rows (30 points each), from 2 to 40 |
 | `description` | none | Shown as a tooltip on an info icon |
-| `unit` | none | How values are formatted, for example `percent`, `ms`, `s`, `bytes`, `reqps`, `ops` or `short` |
-| `decimals` | none | Digits after the point, 0 to 10 |
+| `unit` | none | Value format, such as `percent`, `ms`, `s`, `bytes`, `reqps`, `ops`, or `short` |
+| `decimals` | none | Digits after the decimal point, 0 to 10 |
 | `min`, `max` | none | The y-axis range of a time series |
 | `stacked` | `false` | `true` fills the area under each series |
 | `thresholds` | none | A list of `{ value = 90, color = "#e34948" }` |
@@ -291,16 +291,16 @@ The editor shows one view at a time. Switch between them with **Graph** and **Co
 - **Graph** (where the editor opens) draws the dashboard with live data, and you arrange its panels with the pointer.
 - **Code** shows the HCL.
 
-Both are the same dashboard: a change in one is there when you switch to the other.
+Both views represent the same dashboard: changes in one appear immediately in the other.
 
 #### Arranging panels in Graph view {#graph-view}
 
-- **Move**: drag a panel by its header. It lands before the panel you drop it on when you drop on that panel's left half, and after it on its right half. Drop it on a row's header to put it at the end of that row. With the keyboard, focus the header and press `Alt+←` or `Alt+→` to move it one place earlier or later, across rows.
-- **Resize**: drag the panel's bottom-right corner. Width snaps to columns of 24 and height to rows of 30 points, within the limits of [`width` and `height`](#panels). The handle isn't shown on a phone-sized window.
-- **Remove**: the **×** in a panel's header.
-- **Undo**: steps back through these changes, one at a time.
+- **Move**: drag a panel by its header. Dropping on another panel's left half places it before that panel; dropping on the right half places it after. Drop on a row's header to append it to that row. With the keyboard, focus the header and press `Alt+←` or `Alt+→` to move it one position earlier or later, across rows.
+- **Resize**: drag the panel's bottom-right corner. Width snaps to columns of 24 and height to rows of 30 points, within the limits of [`width` and `height`](#panels). The handle isn't shown on narrow windows.
+- **Remove**: click the **×** in a panel's header.
+- **Undo**: steps back through layout changes one at a time.
 
-Each change is written into the HCL at once, as a small text edit: a move moves the panel's block (with the comments just above it), a resize sets its `width` and `height`, and a remove deletes the block. The rest of the file stays as you wrote it, comments and all. A message confirms each change, such as **Moved p99 latency** or **cpu: 12 of 24 columns wide, 8 high**.
+Each change is written into the HCL immediately as a targeted text edit: moving a panel relocates its block (along with any comments directly above it), resizing updates `width` and `height`, and removing deletes the block. The rest of the file stays as you wrote it, comments included. A status message confirms each change, such as **Moved p99 latency** or **cpu: 12 of 24 columns wide, 8 high**.
 
 When the HCL has errors, Graph view says **The dashboard shows once its HCL reads**, names the first error, and offers **Show the code**, which opens Code view on that line.
 

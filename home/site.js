@@ -26,9 +26,9 @@
   const os = /Win/i.test(platform) ? 'windows' : /Mac/i.test(platform) ? 'macos' : /Linux/i.test(platform) ? 'linux' : '';
   if (!os) return;
   const asset = {
-    windows: ['windows-x86_64.zip', 'Windows', zh ? 'Windows x86-64 便携版 ZIP' : 'Windows x86-64, a portable ZIP'],
+    windows: ['windows-x86_64.zip', 'Windows', zh ? 'Windows x86-64 便携版 ZIP' : 'Windows x86-64 (portable ZIP)'],
     macos: ['macos-arm64.zip', 'macOS', zh ? 'Apple 芯片 Mac' : 'Apple silicon Macs'],
-    linux: ['linux-x86_64.tar.gz', 'Linux', zh ? 'Linux x86-64 压缩包' : 'Linux x86-64, a tarball'],
+    linux: ['linux-x86_64.tar.gz', 'Linux', zh ? 'Linux x86-64 压缩包' : 'Linux x86-64 (tarball)'],
   }[os];
   const href = `https://github.com/NativeShellCloud/GrepDash/releases/download/v${version}/GrepDash-${version}-${asset[0]}`;
   for (const link of document.querySelectorAll('[data-download]')) {

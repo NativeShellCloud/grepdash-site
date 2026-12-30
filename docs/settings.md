@@ -1,15 +1,15 @@
 ---
-title: "GrepDash settings, connections and keyboard shortcuts"
-description: "GrepDash settings: connection profiles, Basic auth and timezone, the MCP server for AI assistants, theme, preview size, keyboard shortcuts and switchers."
+title: "GrepDash settings, connections, and keyboard shortcuts"
+description: "GrepDash settings: connection profiles, Basic auth and time zone, the MCP server for AI assistants, theme, preview size, keyboard shortcuts, and switchers."
 ---
 
 # Settings and shortcuts
 
-Open **Settings** at the bottom of the sidebar. It has five cards besides [GreptimeDB on this computer](/local-greptimedb): **Connections**, **AI assistants (MCP)**, **Appearance**, **Queries** and **About**.
+Open **Settings** at the bottom of the sidebar. Alongside [GreptimeDB on this computer](/local-greptimedb), it has five cards: **Connections**, **AI assistants (MCP)**, **Appearance**, **Queries**, and **About**.
 
 ## Connections {#connections}
 
-GrepDash keeps several connection profiles and uses one at a time. The list on the left marks the one in use as **active**. Click a profile to edit it; **Add** creates a new one named **Connection 2**, **Connection 3** and so on.
+GrepDash stores multiple connection profiles and uses one at a time. The list on the left marks the active profile as **active**. Click a profile to edit it; **Add** creates a new profile named **Connection 2**, **Connection 3**, and so on.
 
 | Field | Meaning |
 | --- | --- |
@@ -40,7 +40,7 @@ The top bar shows the page title and, on the right:
 
 ## AI assistants (MCP) {#mcp}
 
-Installs GrepDash's [MCP server](/mcp), so assistants such as Claude Code, Claude Desktop and Cursor can query GreptimeDB, and gives the setup to paste into them for the connection in use. **Install MCP server** downloads and checks it; **Allow writes** decides whether the setup starts it with `--allow-write true`. See [Install from the app](/mcp#from-the-app).
+Installs GrepDash's [MCP server](/mcp) so assistants such as Claude Code, Claude Desktop, and Cursor can query GreptimeDB, and generates ready-to-paste configuration for the active connection. **Install MCP server** downloads and verifies it; **Allow writes** controls whether the configuration includes `--allow-write true`. See [Install from the app](/mcp#from-the-app).
 
 This card needs GrepDash 0.2.0 or newer.
 
@@ -76,4 +76,4 @@ On macOS, use `Cmd` where this table says `Ctrl`.
 
 ## What GrepDash keeps on this device {#stored}
 
-GrepDash keeps these in its own storage on this device: connection profiles (passwords only when asked), the theme, the sidebar state and preview size, dashboards and folders, SQL tabs and history, task drafts, which GreptimeDB it installed and whether to start it with GrepDash, and which MCP server it installed. None of it is stored in GreptimeDB. A GreptimeDB that GrepDash installs, and its data, are files in GrepDash's data folder; see [GreptimeDB on this computer](/local-greptimedb). So is the MCP server, in its `mcp` folder.
+GrepDash stores the following locally in its own storage: connection profiles (passwords only when you opt in), theme, sidebar state, preview size, dashboards and folders, SQL tabs and history, task drafts, the installed GreptimeDB version and auto-start preference, and the installed MCP server version. None of this is stored in GreptimeDB. Any GreptimeDB instance GrepDash installs—along with its data—lives in GrepDash's data folder (see [GreptimeDB on this computer](/local-greptimedb)), and the MCP server lives in its `mcp` subfolder.

@@ -1,6 +1,6 @@
 ---
 title: "查询构建器：不写 SQL 也能做看板面板"
-description: "用 builder 块描述 GrepDash 面板的查询：list、aggregate、trend 三种模式，聚合函数，过滤运算符，时间分桶和示例。"
+description: "用 builder 块描述 GrepDash 面板查询：list、aggregate 与 trend 模式、聚合函数、过滤运算符、时间分桶及示例。"
 ---
 
 # 查询构建器
@@ -57,18 +57,18 @@ panel "cpu" {
 - 有聚合，面板是 `timeseries` 或 `stat`，并且设了 `time`：`trend`；
 - 其他情况：`aggregate`。
 
-`trend` 查询默认不加 `LIMIT`，除非你自己设，因为行数限制会把所有序列一起截断。
+`trend` 查询默认不加 `LIMIT`，除非显式指定，因为行数限制会跨所有序列一起截断。
 
 ## 聚合 {#aggregates}
 
-聚合可以写成文本，`"avg(cpu)"` 或 `"avg(cpu) as cpu"`；也可以写成对象，`{ fn = "avg", column = "cpu", alias = "cpu" }`。`"count(*)"` 和 `{ fn = "count" }` 都是数行数。
+聚合可以写成文本（`"avg(cpu)"` 或 `"avg(cpu) as cpu"`），也可以写成对象（`{ fn = "avg", column = "cpu", alias = "cpu" }`）。`"count(*)"` 和 `{ fn = "count" }` 均用于统计行数。
 
 | 函数 | SQL |
 | --- | --- |
 | `avg`、`min`、`max`、`sum`、`stddev` | 同名函数 |
-| `count` | `count(column)`；不写列时为 `count(*)` |
+| `count` | `count(column)`；省略列时为 `count(*)` |
 | `count_distinct` | `count(DISTINCT column)` |
-| `p50`、`p90`、`p95`、`p99` | `approx_percentile_cont(column, 0.50)`，依此类推 |
+| `p50`、`p90`、`p95`、`p99` | `approx_percentile_cont(column, 0.50)` 等（对应 `0.90`、`0.95`、`0.99`） |
 
 不写别名时，结果列名为 `函数_列名`，比如 `avg_cpu`；`count(*)` 的结果列名为 `count`。
 

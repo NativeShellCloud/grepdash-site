@@ -1,13 +1,13 @@
 ---
 title: "Run GreptimeDB on this computer from GrepDash"
-description: "Install, check, start and stop the official GreptimeDB release from GrepDash's Settings, reuse a greptime on PATH, and start it when GrepDash opens."
+description: "Install, verify, start, and stop the official GreptimeDB release from GrepDash Settings, reuse a greptime binary on PATH, and auto-start it with GrepDash."
 ---
 
 # GreptimeDB on this computer
 
-If you don't have a GreptimeDB yet, the desktop app can run one for you. It downloads the official release, checks it, keeps it in GrepDash's own data folder and starts it in standalone mode on `localhost:4000`. Nothing is installed system-wide.
+If you don't have GreptimeDB running yet, the desktop app can run one for you. It downloads the official release, verifies its checksum, stores it in GrepDash's data folder, and starts it in standalone mode on `localhost:4000`. Nothing is installed system-wide.
 
-Open **Settings**. The first card is **GreptimeDB on this computer**. The badge at its top right shows the state: **Not installed**, **Installed · v…**, **Installing**, **Starting**, **Running**, **Running (started elsewhere)** or **Problem**.
+Open **Settings**. The first card is **GreptimeDB on this computer**. The badge at the top right shows its state: **Not installed**, **Installed · v…**, **Installing**, **Starting**, **Running**, **Running (started elsewhere)**, or **Problem**.
 
 The banner that appears when nothing answers at `localhost` leads here too: click **Set up GreptimeDB**.
 
@@ -18,7 +18,7 @@ When the card opens, GrepDash asks GitHub for the latest GreptimeDB release and 
 Click **Install GreptimeDB v…**. GrepDash:
 
 1. downloads the archive from GitHub with the system's `curl` (the card shows **Downloading … MB of … MB**),
-2. checks it against the SHA-256 that the release publishes for it (**Checking the download's SHA-256…**), with `certutil` on Windows, `shasum` on macOS and `sha256sum` on Linux,
+2. verifies it against the published SHA-256 checksum (**Checking the download's SHA-256…**), using `certutil` on Windows, `shasum` on macOS, and `sha256sum` on Linux,
 3. unpacks it with `tar` into `greptimedb/<version>` in GrepDash's data folder (**Unpacking…**) and deletes the archive,
 4. starts it, as described below.
 
@@ -52,8 +52,8 @@ With **Start when GrepDash opens** on, GrepDash starts its GreptimeDB at launch,
 
 GrepDash looks for what you already have before it offers a download:
 
-- **A `greptime` on PATH.** The card says **GreptimeDB v… is already installed on this computer (greptime on PATH)** and offers **Start it**. GrepDash runs that `greptime` and keeps its data in GrepDash's data folder. **Start when GrepDash opens** is off for it until you turn it on.
-- **A GreptimeDB already on port 4000.** When you start, GrepDash first checks whether something already answers at `localhost:4000`. If it does, GrepDash uses it as it is: the badge reads **Running (started elsewhere)** and there is no **Stop** button, because GrepDash did not start it.
+- **A `greptime` binary on PATH.** The card says **GreptimeDB v… is already installed on this computer (greptime on PATH)** and offers **Start it**. GrepDash runs that `greptime` and stores its data in GrepDash's data folder. **Start when GrepDash opens** stays off until you enable it.
+- **A GreptimeDB already listening on port 4000.** Before starting, GrepDash checks whether something already answers at `localhost:4000`. If it does, GrepDash uses it as is: the badge reads **Running (started elsewhere)** and there is no **Stop** button, because GrepDash did not start it.
 
 ## Other ways to run GreptimeDB {#other-ways}
 
@@ -88,4 +88,4 @@ The install uses tools that come with the system:
 | macOS | `/usr/bin/curl` | `/usr/bin/shasum` | `/usr/bin/tar` | `/bin/sh` |
 | Linux | `curl` on PATH | `sha256sum` on PATH | `tar` on PATH | `/bin/sh` |
 
-GrepDash names Windows and macOS tools by their full path, so a different `tar` or `curl` earlier on PATH is never used instead. The copy it installed is started through the system shell from GrepDash's `greptimedb` folder, with relative paths.
+GrepDash invokes the Windows and macOS tools by their full path so a different `tar` or `curl` earlier on PATH is never used instead. The installed copy starts through the system shell from GrepDash's `greptimedb` folder using relative paths.

@@ -1,11 +1,11 @@
 ---
 title: "把 Grafana 看板导入 GrepDash"
-description: "把 Grafana 看板的 JSON 模型转成 GrepDash HCL：哪些会保留（面板、查询、变量、构建器查询），哪些会被列为未导入。"
+description: "将 Grafana 看板的 JSON 模型转换为 GrepDash HCL：说明会保留的内容（面板、查询、变量、构建器查询）以及列为未导入的项目。"
 ---
 
 # 从 Grafana 导入
 
-GrepDash 可以把 Grafana 看板的 JSON 模型转成[看板 HCL](/zh/dashboards)。PromQL 和 SQL 面板都能保留，用 [GreptimeDB Grafana 数据源](https://github.com/GreptimeTeam/greptimedb-grafana-datasource)做的看板也一样。转不过来的部分会逐条列出，方便你知道要改哪里。
+GrepDash 可以将 Grafana 看板的 JSON 模型转换为[看板 HCL](/zh/dashboards)。PromQL 和 SQL 面板都能保留，使用 [GreptimeDB Grafana 数据源](https://github.com/GreptimeTeam/greptimedb-grafana-datasource)构建的看板也一样。无法迁移的部分会逐条列出，便于手动调整。
 
 ## 导入看板 {#import}
 
@@ -16,7 +16,7 @@ GrepDash 可以把 Grafana 看板的 JSON 模型转成[看板 HCL](/zh/dashboard
 
 GrepDash 会把新看板保存在当前文件夹，并在编辑器里打开。提示信息会说明导入了多少个面板、略过了多少个。HCL 上方有一个以 **Imported from Grafana. Not carried over:** 开头的列表，逐条列出没导进来的内容。
 
-之后 HCL 就随你改了。[MCP 服务](/zh/mcp#tools)里的 `import_grafana_dashboard` 工具做的是同样的导入。
+之后可以直接在编辑器中修改生成的 HCL。[MCP 服务](/zh/mcp#tools)中的 `import_grafana_dashboard` 工具提供相同的导入能力。
 
 ## 会保留的内容 {#carried-over}
 
@@ -25,7 +25,7 @@ GrepDash 会把新看板保存在当前文件夹，并在编辑器里打开。�
 | Grafana | GrepDash |
 | --- | --- |
 | 标题、描述、标签 | `title`、`description`、`tags` |
-| `uid`（或标题） | 看板 id |
+| `uid`（或标题） | 看板 ID |
 | 时间范围，例如 `now-6h` | GrepDash 提供的最接近的 `time_range` |
 | 刷新间隔 | `5s`、`10s`、`30s`、`1m` 中最接近的一个，或 `off` |
 | 行，包括折叠的行 | `row` 块，带 `collapsed = true` 和其中的面板 |
@@ -94,8 +94,8 @@ Grafana 5 之前的看板把面板放在带 `span` 的 `rows` 里，也能读取
 | Interval 变量 | 请用 `$__interval`，GrepDash 会根据时间范围选步长 |
 | Data source 和 Ad hoc filters 变量 | 不需要：GrepDash 查询的是自己的连接 |
 | 其他变量类型 | 不支持 |
-| GrepDash 读不懂的 Query 变量 | 保留为固定值 |
-| 指定了数据库的表变量 | 改为列出看板所用数据库里的表 |
+| GrepDash 无法解析的 Query 变量 | 保留为固定值 |
+| 指定了数据库的表变量 | 改为列出当前数据库中的表 |
 | 注释（Annotations） | 已略过 |
 | 看板链接 | 已略过 |
 

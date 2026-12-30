@@ -5,7 +5,7 @@ description: "GrepDash 的 Data 页：浏览表和 DDL，在多标签页里执�
 
 # 数据
 
-**Data**（数据）页有五个标签页：**Tables**、**SQL**、**Write**、**Pipelines** 和 **Flows**。它们操作的都是顶栏里选中的连接和数据库。其他页面也会替你打开这些标签页：来自 Logs、Traces、任务或 Flow 的查询会在 **SQL** 里打开，任务结果上的按钮会打开对应的标签页。
+**Data**（数据）页包含五个标签页：**Tables**、**SQL**、**Write**、**Pipelines** 和 **Flows**，均作用于顶栏中选中的连接和数据库。其他页面也会跳转到这些标签页：来自 Logs、Traces、任务或 Flow 的查询会在 **SQL** 中打开，任务结果中的按钮也会打开对应标签页。
 
 ## 表 {#tables}
 
@@ -45,7 +45,7 @@ description: "GrepDash 的 Data 页：浏览表和 DDL，在多标签页里执�
 
 ### 结果
 
-- **Table**：显示结果行。大整数（比如纳秒时间戳和 id）保留全部位数。
+- **Table**：显示结果行。大整数（例如纳秒时间戳和 ID）保留全部位数。
 - **Chart**：结果里有时间列和数值列时出现。每个数值列画成一条序列，并按文本列拆分。
 - **Copy**：把结果复制为 CSV、TSV（适合粘贴到电子表格）、JSON 或 Markdown 表格。
 - `EXPLAIN` 的结果以文本形式显示执行计划。
@@ -91,7 +91,7 @@ Pipeline 是 GreptimeDB 在写入日志时对其解析和转换的机制。
 
 - **New**：从一个带注释的示例 pipeline 开始。起个名字，编辑 YAML，然后点 **Create**。
 - **Save version**：把改动保存为一个新版本。名字旁边的标记显示版本号；有未保存的改动时显示 **unsaved**。
-- 垃圾桶按钮：确认后删除该 pipeline 的最新版本。在它重新存在之前，指定这个 pipeline 的写入都会失败。
+- 垃圾桶按钮：确认后删除该 pipeline 的最新版本。在重新创建前，指定该 pipeline 的写入均会失败。
 - 写入按钮：打开 **Write** 并选好这个 pipeline。
 
 **Try it on sample data**（用示例数据试一试）接受 JSON、NDJSON 或文本行。**Run** 显示 pipeline 将会写入的行。不会写入任何数据。

@@ -1,11 +1,11 @@
 ---
-title: "Metrics, logs and traces in GrepDash"
+title: "Metrics, logs, and traces in GrepDash"
 description: "Use GrepDash's Metrics page for PromQL, the Logs page to read any table as logs with live tail, and the Traces page for waterfalls and a service map."
 ---
 
-# Metrics, logs and traces
+# Metrics, logs, and traces
 
-The **Observe** group of the sidebar has four pages: **Dashboards** ([Dashboards in HCL](/dashboards)), **Metrics**, **Logs** and **Traces**. Each page queries the connection and database chosen in the top bar. The query, time range and filters you set on a page are kept while you visit other pages.
+The **Observe** group of the sidebar has four pages: **Dashboards** ([Dashboards in HCL](/dashboards)), **Metrics**, **Logs**, and **Traces**. Each page queries the connection and database chosen in the top bar. The query, time range, and filters you set on a page are preserved while you visit other pages.
 
 ## Metrics {#metrics}
 
@@ -59,7 +59,7 @@ Hover over the info icon next to the line count to see which columns it chose. L
 
 - **Search messages…** finds lines whose message contains the text, ignoring case.
 - **WHERE** takes any SQL condition, such as `"level" = 'error' AND "service" = 'payments'`.
-- **Limit** sets the most lines to read, 2000 by default.
+- **Limit** sets the maximum number of lines to read, 2000 by default.
 - The time range menu sets how far back to read.
 
 Press Enter in any field, or click **Search**.
@@ -74,7 +74,7 @@ The SQL button at the end of the WHERE row opens the query the page ran in **Dat
 
 Click a line to open its details: level, time, message, and every other column. The copy button copies the line as JSON.
 
-If the line has a trace id and the database has an `opentelemetry_traces` table, **View trace** opens the trace on the Traces page. Clicking a trace id in the log view does the same.
+If the line has a trace ID and the database has an `opentelemetry_traces` table, **View trace** opens the trace on the Traces page. Clicking a trace ID in the log view does the same.
 
 ## Traces {#traces}
 
@@ -91,20 +91,20 @@ The Traces page reads the `opentelemetry_traces` table that GreptimeDB's OTLP en
 | **WHERE** | matches a SQL condition over the span columns, such as `"span_attributes.http.route" = '/api/cart'` |
 | Time range | started in the range |
 
-Click **Search**. The list shows up to 100 traces with their root span, duration, span count, error count and start. Traces with errors are shown in red. After a search, GrepDash opens the first trace with errors, or the first trace.
+Click **Search**. The list shows up to 100 traces with their root span, duration, span count, error count, and start time. Traces with errors are shown in red. After a search, GrepDash opens the first trace with errors, or the first trace.
 
-To open a trace by id, paste it into **Go to trace ID…** and press Enter.
+To open a trace by ID, paste it into **Go to trace ID…** and press Enter.
 
 The SQL button at the end of the filter row opens the search query in **Data → SQL**.
 
 ### The trace view
 
-The trace view shows the root span, the duration, the number of spans, services and errors, and a waterfall of the spans with the critical path marked. GrepDash selects the deepest failed span when there is one.
+The trace view shows the root span, duration, span count, service count, error count, and a waterfall of spans with the critical path marked. GrepDash selects the deepest failed span when there is one.
 
-Click a span to see its service, kind, ids, start, attributes and events below the waterfall.
+Click a span to see its service, kind, IDs, start time, attributes, and events below the waterfall.
 
-The buttons next to the trace's title copy the trace id, and open the trace's logs: the Logs page with the `app_logs` table and the condition `"trace_id" = '<id>'`.
+The buttons next to the trace's title copy the trace ID and open the trace's logs: the Logs page with the `app_logs` table and the condition `"trace_id" = '<id>'`.
 
 ### Service map
 
-**Service map** draws how services call each other, from up to 20,000 recent spans in the time range. Click a service to make it the service filter. **Back to trace** returns to the waterfall.
+**Service map** graphs how services call each other from up to 20,000 recent spans in the time range. Click a service to make it the service filter. **Back to trace** returns to the waterfall.

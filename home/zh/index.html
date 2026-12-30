@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GrepDash — GreptimeDB 的桌面客户端：指标、日志、链路与看板</title>
-<meta name="description" content="GrepDash 是免费的 GreptimeDB 桌面客户端：用 HCL 写看板，查看指标、日志和链路，改数据前先预览。支持 Windows、macOS 和 Linux。社区项目，非官方。">
+<title>GrepDash — GreptimeDB 桌面客户端：指标、日志、链路与看板</title>
+<meta name="description" content="GrepDash 是一款非官方的 GreptimeDB 桌面客户端：用 HCL 编写看板，查看指标、日志与链路，修改数据前先预览。支持 Windows、macOS 和 Linux。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://nativeshellcloud.github.io/grepdash-site/zh/">
 <link rel="alternate" hreflang="en" href="https://nativeshellcloud.github.io/grepdash-site/">
@@ -19,19 +19,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GrepDash">
 <meta property="og:url" content="https://nativeshellcloud.github.io/grepdash-site/zh/">
-<meta property="og:title" content="GrepDash — GreptimeDB 的桌面客户端">
-<meta property="og:description" content="用 HCL 写看板，查看指标、日志和链路，改数据前先预览。免费，支持 Windows、macOS 和 Linux。">
+<meta property="og:title" content="GrepDash — GreptimeDB 桌面客户端">
+<meta property="og:description" content="用 HCL 编写看板，查看指标、日志与链路，修改数据前先预览。支持 Windows、macOS 和 Linux，非官方社区项目。">
 <meta property="og:image" content="https://nativeshellcloud.github.io/grepdash-site/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="GrepDash 窗口：一份 GreptimeDB 指标看板，旁边是它的 HCL 源码">
+<meta property="og:image:alt" content="GrepDash 窗口：一份 GreptimeDB 指标看板及其 HCL 源码">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GrepDash — GreptimeDB 的桌面客户端">
-<meta name="twitter:description" content="用 HCL 写看板，查看指标、日志和链路，改数据前先预览。免费，支持 Windows、macOS 和 Linux。">
+<meta name="twitter:title" content="GrepDash — GreptimeDB 桌面客户端">
+<meta name="twitter:description" content="用 HCL 编写看板，查看指标、日志与链路，修改数据前先预览。支持 Windows、macOS 和 Linux，非官方社区项目。">
 <meta name="twitter:image" content="https://nativeshellcloud.github.io/grepdash-site/og-image.png">
-<meta name="twitter:image:alt" content="GrepDash 窗口：一份 GreptimeDB 指标看板，旁边是它的 HCL 源码">
+<meta name="twitter:image:alt" content="GrepDash 窗口：一份 GreptimeDB 指标看板及其 HCL 源码">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,7 +57,7 @@
       "inLanguage": "zh-CN",
       "@id": "https://nativeshellcloud.github.io/grepdash-site/#software",
       "name": "GrepDash",
-      "description": "非官方的 GreptimeDB 桌面工作台：HCL 看板、指标、日志、链路、数据任务和 MCP 服务。",
+      "description": "非官方的 GreptimeDB 桌面工作台：HCL 看板、指标、日志、链路、数据任务与 MCP 服务。",
       "url": "https://nativeshellcloud.github.io/grepdash-site/",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows (x86-64), macOS (Apple silicon), Linux (x86-64)",
@@ -69,12 +69,12 @@
       "codeRepository": "https://github.com/NativeShellCloud/GrepDash",
       "image": "https://nativeshellcloud.github.io/grepdash-site/og-image.png",
       "featureList": [
-        "用 HCL 编写看板，支持拖动与缩放面板、变量、Grafana 风格宏和无 SQL 查询构建器",
+        "用 HCL 编写看板，支持拖动和缩放面板、变量、Grafana 风格宏与查询构建器",
         "导入 Grafana 看板 JSON 模型",
-        "PromQL 指标浏览器、支持实时跟随的日志搜索、链路瀑布图与服务拓扑",
-        "改数据前先 dry run 预览的任务模板：导入 JSON 日志、按时间聚合、找异常、搜索日志、设置数据保留",
-        "表、SQL、行协议与日志写入、Pipeline 和 Flow",
-        "在应用内安装并启动本机 GreptimeDB",
+        "PromQL 指标浏览器、支持实时追踪的日志搜索、链路瀑布图与服务拓扑",
+        "修改数据前先 dry run 预览的任务模板：导入 JSON 日志、按时间聚合、浏览表、找异常、搜索日志与设置数据保留期",
+        "表浏览、SQL 编辑器、行协议与日志写入、Pipeline 和 Flow",
+        "在应用内下载并启动本机 GreptimeDB",
         "从设置安装的 AI Agent MCP 服务，默认只读"
       ],
       "author": { "@type": "Person", "name": "JetSquirrel", "url": "https://github.com/JetSquirrel" },
@@ -84,12 +84,12 @@
       "@type": "FAQPage",
       "@id": "https://nativeshellcloud.github.io/grepdash-site/zh/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "GrepDash 是 Greptime 官方做的吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是。GrepDash 是社区项目，不是 Greptime 出品，也未获其认可，与其没有任何关联。它和官方 dashboard 一样，通过 HTTP API 访问 GreptimeDB。" } },
-        { "@type": "Question", "name": "要花钱吗？", "acceptedAnswer": { "@type": "Answer", "text": "不要钱。安装包免费下载，源代码在 GitHub 上。" } },
-        { "@type": "Question", "name": "支持哪些系统？", "acceptedAnswer": { "@type": "Answer", "text": "x86-64 的 Windows、Apple 芯片的 macOS 和 x86-64 的 Linux。从源码构建也能在浏览器里运行，但发布的只有桌面安装包。" } },
-        { "@type": "Question", "name": "它会把我的数据发到别处吗？", "acceptedAnswer": { "@type": "Answer", "text": "GrepDash 只连接你填写的 GreptimeDB 地址。你让它安装 GreptimeDB 时，它会从 GitHub 下载安装包。没有账号，没有遥测，也没有统计分析。" } },
-        { "@type": "Question", "name": "macOS 提示无法打开应用，怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "macOS 版只做了 ad hoc 签名，没有经过公证。按住 Control 点击应用，选择“打开”；或者到“系统设置 → 隐私与安全性”里点“仍要打开”。只需要操作一次。" } },
-        { "@type": "Question", "name": "能替代官方的 GreptimeDB dashboard 吗？", "acceptedAnswer": { "@type": "Answer", "text": "日常要用的功能都有：SQL 和 PromQL 查询、日志、链路、写入数据、pipeline 和 flow。此外还有代码化的看板、任务模板和 MCP 服务。" } }
+        { "@type": "Question", "name": "GrepDash 是 Greptime 官方做的吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是。GrepDash 是社区项目，并非 Greptime 出品，也未获其认可或授权。它和官方 dashboard 一样，通过 HTTP API 访问 GreptimeDB。" } },
+        { "@type": "Question", "name": "需要付费吗？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。桌面端安装包和源代码均发布在 GitHub 上，可直接下载使用。" } },
+        { "@type": "Question", "name": "支持哪些系统？", "acceptedAnswer": { "@type": "Answer", "text": "支持 Windows（x86-64）、Apple 芯片的 macOS 和 Linux（x86-64）。从源码构建也可以在浏览器中运行，但公开发布的仅有桌面安装包。" } },
+        { "@type": "Question", "name": "它会把我的数据发到别处吗？", "acceptedAnswer": { "@type": "Answer", "text": "GrepDash 只连接你填写的 GreptimeDB 地址。当你让它安装 GreptimeDB 时，它会从 GitHub 下载官方安装包。应用没有账号体系，也没有遥测和统计分析。" } },
+        { "@type": "Question", "name": "macOS 提示无法打开应用，怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "macOS 版仅做 ad hoc 签名，未经 Apple 公证。按住 Control 点击应用并选择“打开”，或前往“系统设置 → 隐私与安全性”点击“仍要打开”。只需操作一次。" } },
+        { "@type": "Question", "name": "能替代官方的 GreptimeDB dashboard 吗？", "acceptedAnswer": { "@type": "Answer", "text": "它覆盖了日常使用所需的核心功能：SQL 和 PromQL 查询、日志、链路、数据写入、pipeline 和 flow，并额外提供代码化看板、任务模板和 MCP 服务。" } }
       ]
     }
   ]
@@ -117,13 +117,13 @@
   <div class="wrap hero-copy">
     <h1>
       <span class="line">指标、日志、链路，</span>
-      <span class="line">GreptimeDB 一个窗口看全。</span>
+      <span class="line">一个窗口看全 GreptimeDB</span>
       <svg class="wave" viewBox="0 0 240 70" aria-hidden="true"><path class="ink" d="M8 58c26-8 36-48 62-48s38 44 66 44c22 0 36-14 42-28 4-10-2-18-10-14"/><path class="foam" d="M128 60c26 6 56 2 76-16"/></svg>
     </h1>
-    <p class="lede">GrepDash 是 GreptimeDB 的桌面客户端。用代码写看板，从指标顺着日志一路查到链路，改数据之前先预览。</p>
+    <p class="lede">GrepDash 是 GreptimeDB 的桌面客户端。用代码编写看板，从指标顺着日志查到链路，修改数据前先预览。</p>
     <div class="get">
       <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>下载 GrepDash</span></a>
-      <p class="get-note"><span data-download-note>{{VERSION}} 版，支持 Windows、macOS 和 Linux。</span><a href="https://github.com/NativeShellCloud/GrepDash/releases/latest">全部下载</a>。免费，非官方。</p>
+      <p class="get-note"><span data-download-note>{{VERSION}} 版，支持 Windows、macOS 和 Linux。</span><a href="https://github.com/NativeShellCloud/GrepDash/releases/latest">全部下载</a>。非官方社区项目。</p>
     </div>
   </div>
 
@@ -291,9 +291,9 @@ dashboard "service-overview" {
       <span class="sr-only" role="status" aria-live="polite" data-announce></span>
     </div>
 
-    <p class="demo-caption" data-caption="dash">按住面板右上角的把手拖动它，在变量栏里选主机，或者点 <b>Add panel</b> 加一个面板。然后切到 <b>Code</b>：HCL 已经跟着改好了。数据为示例。</p>
-    <p class="demo-caption" data-caption="task" hidden>选中一个步骤，可以看到它的设置和示例数据。试试在 <b>Parse timestamp</b> 上点 <b>Move up</b>，再点 <b>Preview</b>。数据为示例。</p>
-    <p class="demo-caption" data-caption="mcp" hidden>agent 通过 GrepDash 的 MCP 服务读取 GreptimeDB。除非启动时加上 <code>--allow-write true</code>，写操作一律拒绝。这是一段示例会话。</p>
+    <p class="demo-caption" data-caption="dash">按住面板右上角把手拖动位置，在变量栏筛选主机，或点击 <b>Add panel</b> 添加面板。切换到 <b>Code</b> 即可看到同步更新的 HCL。以下为示例数据。</p>
+    <p class="demo-caption" data-caption="task" hidden>选中任意步骤可查看其配置与示例数据。试试在 <b>Parse timestamp</b> 上点击 <b>Move up</b>，再点击 <b>Preview</b>。以下为示例数据。</p>
+    <p class="demo-caption" data-caption="mcp" hidden>AI Agent 通过 GrepDash 的 MCP 服务读取 GreptimeDB。除非启动时指定 <code>--allow-write true</code>，否则所有写操作都会被拒绝。以下为示例会话。</p>
   </div>
 </header>
 
@@ -301,24 +301,24 @@ dashboard "service-overview" {
   <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>三类信号，放在一处</h2>
-        <p>GreptimeDB 把指标、日志和链路存在同一个数据库里。GrepDash 在同一个应用里读它们，还能从一类跳到另一类。</p>
+        <h2>三类信号，一处查看</h2>
+        <p>GreptimeDB 将指标、日志和链路存在同一个数据库里。GrepDash 在同一个窗口中读取它们，并支持跨信号跳转。</p>
       </div>
       <div class="signals">
         <div class="signal">
           <figure aria-hidden="true"><svg viewBox="0 0 300 110" preserveAspectRatio="none"><path d="M0 80 C30 78 40 60 70 64 S120 84 150 70 S200 30 230 36 S280 58 300 50" fill="none" stroke="#1d6b55" stroke-width="2.5"/><path d="M0 92 C40 90 70 86 110 90 S190 80 230 84 S280 88 300 86" fill="none" stroke="#6fd6b9" stroke-width="2.5"/></svg></figure>
           <h3>指标</h3>
-          <p>按时间范围跑 PromQL。指标浏览器会列出 metric engine 里的指标名，以及所有带数值字段的表。在标签浏览器里点一下就能加上匹配条件。每条序列都会显示最新值、最小值、最大值和平均值。</p>
+          <p>按时间范围运行 PromQL。指标浏览器会列出 metric engine 中的指标名以及所有包含数值字段的表，点击标签浏览器即可添加匹配条件。每条序列均显示最新值、最小值、最大值和平均值。</p>
         </div>
         <div class="signal">
           <figure aria-hidden="true"><div class="mini-logs"><div><span class="lv-info">info</span>GET /api/users 200</div><div><span class="lv-error">error</span>POST /api/orders 500: db timeout</div><div><span class="lv-warn">warn</span>queue depth 1200 above threshold</div><div><span class="lv-info">info</span>GET /health 200</div></div></figure>
           <h3>日志</h3>
-          <p>任何一张表都能当日志看。GrepDash 按列名找出时间、级别、消息和 trace 列。可以搜索消息、加 SQL <code>WHERE</code> 条件、实时跟随，还能从一行日志跳到它的链路。</p>
+          <p>任意数据表都可以按日志查看。GrepDash 按列名自动识别时间、级别、消息和 trace 列，支持搜索消息、添加 SQL <code>WHERE</code> 条件、实时追踪（Live tail），并可从单行日志直接跳到对应链路。</p>
         </div>
         <div class="signal">
           <figure aria-hidden="true"><svg viewBox="0 0 300 110"><g fill="#1d6b55"><rect x="0" y="8" width="290" height="12" rx="3"/></g><g fill="#6fd6b9"><rect x="30" y="30" width="150" height="12" rx="3"/><rect x="60" y="52" width="70" height="12" rx="3"/><rect x="190" y="30" width="90" height="12" rx="3"/></g><g fill="#c8372d"><rect x="132" y="74" width="46" height="12" rx="3"/></g></svg></figure>
           <h3>链路</h3>
-          <p>在 <code>opentelemetry_traces</code> 里按服务、操作、耗时、状态和属性搜索。看带关键路径的瀑布图和服务拓扑，也能打开这条链路的日志。</p>
+          <p>在 <code>opentelemetry_traces</code> 中按服务、操作、耗时、状态和属性检索链路。查看带关键路径的瀑布图与服务拓扑，并直接打开该链路关联的日志。</p>
         </div>
       </div>
     </div>
@@ -328,8 +328,8 @@ dashboard "service-overview" {
     <div class="wrap split">
       <div>
         <div class="section-head">
-          <h2>看板是能放进代码评审的文本</h2>
-          <p>GrepDash 的看板就是一个简短的 HCL 文件。拖动面板摆好位置，HCL 会跟着改；也可以直接改 HCL。保存之前按行列出问题。</p>
+          <h2>可进代码评审的 HCL 看板</h2>
+          <p>GrepDash 看板就是一个简短的 HCL 文件。拖动面板调整布局时 HCL 会同步更新，也可以直接编辑 HCL。保存前按行列出所有问题。</p>
         </div>
 <pre class="code"><code><span class="k">panel</span> <span class="s">"cpu"</span> {
   type = <span class="s">"timeseries"</span>
@@ -344,17 +344,17 @@ dashboard "service-overview" {
 }</code></pre>
       </div>
       <dl class="facts">
-        <dt>PromQL、SQL，或者都不写</dt>
-        <dd>面板的查询可以用 PromQL 或 SQL 写；也可以用一个 <code>builder</code> 块描述，由 GrepDash 生成 SQL，时间过滤也一并加上。</dd>
-        <dt>变量和宏</dt>
-        <dd>变量可以列出固定值、数据库、表、列，或者某一列的取值，支持多选和 All。SQL 支持 Grafana 风格的宏，比如 <code>$__timeFilter(ts)</code>，GreptimeDB Grafana 数据源的宏也能用。</dd>
-        <dt>带上你的 Grafana 看板</dt>
-        <dd>粘贴看板的 JSON 模型，GrepDash 生成对应的 HCL，并列出没能迁过来的部分，比如 Loki 查询和插件面板。</dd>
-        <dt>拖一拖，或者直接写</dt>
-        <dd>在 <b>Graph</b> 视图里，拖动面板来移动，拖动右下角来调整大小，也可以删除面板；每个改动都以一次小的文本编辑写进 HCL，注释不会丢。<b>Undo</b> 可以撤回。<b>Code</b> 视图就是 HCL。</dd>
-        <dt>文件夹</dt>
-        <dd>看板可以放进多层文件夹，一个按钮就能移动。</dd>
-        <dd><a class="more" href="/grepdash-site/docs/zh/dashboards">看板参考文档</a></dd>
+        <dt>PromQL、SQL，或用构建器</dt>
+        <dd>面板查询支持 PromQL 和 SQL；也可以编写 <code>builder</code> 块，由 GrepDash 自动生成包含时间过滤的 SQL。</dd>
+        <dt>变量与宏</dt>
+        <dd>变量可来自固定值、数据库、表、列或某一列的去重值，支持多选与 All。SQL 支持 <code>$__timeFilter(ts)</code> 等 Grafana 风格宏，同时兼容 GreptimeDB Grafana 数据源的宏。</dd>
+        <dt>导入 Grafana 看板</dt>
+        <dd>粘贴 Grafana 看板的 JSON 模型，GrepDash 会生成对应的 HCL，并列出未能迁移的部分（如 Loki 查询和插件面板）。</dd>
+        <dt>可视化拖拽，或直接写代码</dt>
+        <dd>在 <b>Graph</b> 视图中拖动面板即可移动位置、拖动右下角调整大小或删除面板；每次改动都以最小范围编辑写回 HCL，保留原有注释。<b>Undo</b> 可逐步撤销，<b>Code</b> 视图直接编辑 HCL。</dd>
+        <dt>多层文件夹</dt>
+        <dd>支持用多层文件夹整理看板，并随时移动位置。</dd>
+        <dd><a class="more" href="/grepdash-site/docs/zh/dashboards">阅读看板参考文档</a></dd>
       </dl>
     </div>
   </section>
@@ -362,24 +362,24 @@ dashboard "service-overview" {
   <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>改数据之前，先预览</h2>
-        <p>从模板开始一个任务。所有任务都按同样的流程走，只有最后一步会写入。</p>
+        <h2>修改数据前，先预览</h2>
+        <p>从模板启动任务。所有任务遵循同一流程，只有最后一步会写入数据。</p>
       </div>
       <ol class="steps">
-        <li><h3>选任务</h3><p>选一个模板，它的步骤会排成一条连起来的流程。</p></li>
-        <li><h3>改步骤</h3><p>每个步骤都显示自己的设置，以及示例输入和输出。可以插入、调整顺序或删除步骤。如果某次移动会让后面的步骤拿不到需要的字段，就会被拒绝，并指出缺的是哪个字段。</p></li>
-        <li><h3>预览</h3><p>导入任务用 GreptimeDB 的 pipeline dry run，其他任务跑一条有上限的查询。预览不写任何数据。</p></li>
-        <li><h3>写入一次</h3><p>最后由一个操作写入：<b>Write these records</b>（写入记录）、<b>Create continuous aggregation</b>（创建持续聚合），或 <b>Apply retention</b>（应用保留策略）。最后这个会先确认，并说明会删掉哪些数据。</p></li>
+        <li><h3>选择任务</h3><p>选定模板，任务步骤会排成一条连贯的流程。</p></li>
+        <li><h3>编辑步骤</h3><p>每个步骤展示自身配置以及示例输入和输出，支持插入、重排或删除步骤。若移动会破坏后续步骤的字段依赖，系统会拒绝并指明缺失字段。</p></li>
+        <li><h3>预览结果</h3><p>导入任务调用 GreptimeDB 的 pipeline dry run，其余任务执行带行数上限的查询。预览不会写入任何数据。</p></li>
+        <li><h3>确认写入</h3><p>最后仅由一个操作执行写入：<b>Write these records</b>（写入记录）、<b>Create continuous aggregation</b>（创建持续聚合），或在确认删除范围后执行 <b>Apply retention</b>（应用保留策略）。</p></li>
       </ol>
       <ul class="templates">
-        <li><b>Import JSON logs</b>导入 JSON 日志：粘贴或打开记录，映射字段，解析时间，选目标表。</li>
-        <li><b>Aggregate over time</b>按时间聚合：按时间窗口分桶，并用 Flow 持续更新。</li>
-        <li><b>Browse a table</b>浏览表：选列和过滤条件，再转到 SQL 里接着查。</li>
-        <li><b>Find anomalies</b>找异常：用 MAD、z-score 或 IQR 给每条序列的某一列打分。</li>
-        <li><b>Search logs</b>搜索日志：整词匹配用 <code>matches_term</code>，子串匹配用 <code>LIKE</code>。</li>
-        <li><b>Set data retention</b>设置数据保留：读出表或数据库的 TTL，然后设置或取消。</li>
+        <li><b>Import JSON logs</b>导入 JSON 日志：粘贴或打开记录，映射字段，解析时间戳，选定目标表。</li>
+        <li><b>Aggregate over time</b>按时间聚合：按时间窗口分桶，并用 Flow 持续更新结果表。</li>
+        <li><b>Browse a table</b>浏览表：选择列与过滤条件，再转到 SQL 编辑器继续查询。</li>
+        <li><b>Find anomalies</b>找异常：使用 MAD、z-score 或 IQR 为每条序列的数值列评分。</li>
+        <li><b>Search logs</b>搜索日志：整词匹配使用 <code>matches_term</code>，子串匹配使用 <code>LIKE</code>。</li>
+        <li><b>Set data retention</b>设置数据保留期：读取表或数据库的当前 TTL，再设置或取消。</li>
       </ul>
-      <a class="more" href="/grepdash-site/docs/zh/tasks">任务是怎么工作的</a>
+      <a class="more" href="/grepdash-site/docs/zh/tasks">了解任务的工作方式</a>
     </div>
   </section>
 
@@ -387,8 +387,8 @@ dashboard "service-overview" {
     <div class="wrap split">
       <div>
         <div class="section-head">
-          <h2>让 agent 也看到同样的东西</h2>
-          <p>通过 GrepDash 的 MCP 服务，Claude Code、Claude Desktop 和各种编辑器可以查询 GreptimeDB、校验看板、起草任务。在 <b>Settings → AI assistants (MCP)</b> 里安装，再复制卡片针对当前连接生成的配置即可。</p>
+          <h2>让 AI Agent 看到同样的视图</h2>
+          <p>通过 GrepDash 的 MCP 服务，Claude Code、Claude Desktop 和各类编辑器可以查询 GreptimeDB、校验看板、起草任务。在 <b>Settings → AI assistants (MCP)</b> 中安装，再复制卡片针对当前连接生成的配置即可。</p>
         </div>
 <pre class="code"><code><span class="c"># Settings → AI assistants (MCP) → Install MCP server，然后：</span>
 claude mcp add grepdash -- /path/to/grepdash-mcp \
@@ -397,11 +397,11 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
       </div>
       <div>
         <ul class="tools">
-          <li><b>默认只读。</b>不加 <code>--allow-write true</code> 启动时，只执行 SELECT、WITH、SHOW、DESC、EXPLAIN 和 TQL。</li>
-          <li><b>脱敏。</b>看起来像密码、token 或卡号的列，值显示为 <code>******</code>。</li>
-          <li><b>有上限。</b>结果超过行数上限或 1 MiB 就截断，并说明截掉了什么。</li>
-          <li><b>有审计。</b>每次工具调用都记录到 stderr。</li>
-          <li><b>工具。</b>SQL、PromQL、范围查询、查看表结构、EXPLAIN、pipeline、看板校验、Grafana 导入和任务草稿。</li>
+          <li><b>默认只读。</b>不加 <code>--allow-write true</code> 启动时，仅允许执行 SELECT、WITH、SHOW、DESC、EXPLAIN 和 TQL。</li>
+          <li><b>自动脱敏。</b>列名形似密码、token 或卡号的字段，值会显示为 <code>******</code>。</li>
+          <li><b>结果有上限。</b>结果达到行数上限或 1 MiB 时自动截断，并说明截断情况。</li>
+          <li><b>调用审计。</b>每次工具调用都会记入 stderr。</li>
+          <li><b>内置工具。</b>涵盖 SQL、PromQL、范围查询、表结构、EXPLAIN、pipeline、看板校验、Grafana 导入与任务草稿。</li>
         </ul>
       </div>
     </div>
@@ -411,14 +411,14 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
     <div class="wrap split">
       <div class="section-head">
         <h2>还没有 GreptimeDB？</h2>
-        <p>如果 <code>localhost</code> 上没有服务响应，GrepDash 会提示帮你装一个：下载适合你系统的最新官方版本，校验 SHA-256，解压到应用的数据目录，再以 standalone 模式启动。不会往系统里装任何东西。</p>
+        <p>若 <code>localhost</code> 上没有服务响应，GrepDash 会提示帮你部署：下载适配当前系统的最新官方版本，校验 SHA-256，解压至应用数据目录并以 standalone 模式启动，不向系统全局安装任何文件。</p>
         <a class="more" href="/grepdash-site/docs/zh/local-greptimedb">在本机运行 GreptimeDB</a>
       </div>
       <dl class="facts">
-        <dt>已经装好了？</dt>
-        <dd>如果 <code>PATH</code> 里有 <code>greptime</code>，会优先用它；4000 端口上已经在跑的 GreptimeDB 会直接使用。</dd>
-        <dt>多个服务器</dt>
-        <dd>每个服务器保存一个连接，包括 URL、数据库、Basic 认证和时区，在顶栏切换。密码只有在你要求时才保存。</dd>
+        <dt>本机已安装？</dt>
+        <dd>若 <code>PATH</code> 中已有 <code>greptime</code>，会优先使用它；4000 端口上已在运行的 GreptimeDB 会直接复用。</dd>
+        <dt>多服务器切换</dt>
+        <dd>可为每台服务器保存独立连接（包含 URL、数据库、Basic 认证和时区），在顶栏随时切换。密码仅在你勾选保存时写入本机。</dd>
       </dl>
     </div>
   </section>
@@ -427,12 +427,12 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
     <div class="wrap">
       <div class="section-head"><h2>常见问题</h2></div>
       <div class="faq">
-        <details><summary>GrepDash 是 Greptime 官方做的吗？</summary><p>不是。GrepDash 是社区项目，不是 Greptime 出品，也未获其认可，与其没有任何关联。它和官方 dashboard 一样，通过 HTTP API 访问 GreptimeDB。</p></details>
-        <details><summary>要花钱吗？</summary><p>不要钱。安装包免费下载，源代码在 GitHub 上。</p></details>
-        <details><summary>支持哪些系统？</summary><p>x86-64 的 Windows、Apple 芯片的 macOS 和 x86-64 的 Linux。从源码构建也能在浏览器里运行，但发布的只有桌面安装包。</p></details>
-        <details><summary>它会把我的数据发到别处吗？</summary><p>GrepDash 只连接你填写的 GreptimeDB 地址。你让它安装 GreptimeDB 时，它会从 GitHub 下载安装包。没有账号，没有遥测，也没有统计分析。</p></details>
-        <details><summary>macOS 提示无法打开应用，怎么办？</summary><p>macOS 版只做了 ad hoc 签名，没有经过公证。按住 Control 点击应用，选择“打开”；或者到“系统设置 → 隐私与安全性”里点“仍要打开”。只需要操作一次。</p></details>
-        <details><summary>能替代官方的 GreptimeDB dashboard 吗？</summary><p>日常要用的功能都有：SQL 和 PromQL 查询、日志、链路、写入数据、pipeline 和 flow。此外还有代码化的看板、任务模板和 MCP 服务。</p></details>
+        <details><summary>GrepDash 是 Greptime 官方做的吗？</summary><p>不是。GrepDash 是社区项目，并非 Greptime 出品，也未获其认可或授权。它和官方 dashboard 一样，通过 HTTP API 访问 GreptimeDB。</p></details>
+        <details><summary>需要付费吗？</summary><p>不需要。桌面端安装包和源代码均发布在 GitHub 上，可直接下载使用。</p></details>
+        <details><summary>支持哪些系统？</summary><p>支持 Windows（x86-64）、Apple 芯片的 macOS 和 Linux（x86-64）。从源码构建也可以在浏览器中运行，但公开发布的仅有桌面安装包。</p></details>
+        <details><summary>它会把我的数据发到别处吗？</summary><p>GrepDash 只连接你填写的 GreptimeDB 地址。当你让它安装 GreptimeDB 时，它会从 GitHub 下载官方安装包。应用没有账号体系，也没有遥测和统计分析。</p></details>
+        <details><summary>macOS 提示无法打开应用，怎么办？</summary><p>macOS 版仅做 ad hoc 签名，未经 Apple 公证。按住 Control 点击应用并选择“打开”，或前往“系统设置 → 隐私与安全性”点击“仍要打开”。只需操作一次。</p></details>
+        <details><summary>能替代官方的 GreptimeDB dashboard 吗？</summary><p>它覆盖了日常使用所需的核心功能：SQL 和 PromQL 查询、日志、链路、数据写入、pipeline 和 flow，并额外提供代码化看板、任务模板和 MCP 服务。</p></details>
       </div>
     </div>
   </section>
@@ -441,7 +441,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
     <div class="wrap">
       <div class="section-head">
         <h2>连上你的 GreptimeDB</h2>
-        <p>下载应用，填上服务器地址，打开一份看板。</p>
+        <p>下载应用，填入服务器地址，打开看板。</p>
       </div>
       <div class="get">
         <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>下载 GrepDash</span></a>
@@ -453,7 +453,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
 
 <footer>
   <div class="wrap">
-    <p>GrepDash 是社区项目，不是 Greptime 出品，也未获其认可，与其没有任何关联。GreptimeDB 是其所有者的商标。</p>
+    <p>GrepDash 是社区项目，非 Greptime 出品，也未获其认可或关联。GreptimeDB 是其所有者的商标。</p>
     <nav aria-label="页脚">
       <a href="/grepdash-site/docs/zh/">文档</a>
       <a href="https://github.com/NativeShellCloud/GrepDash">GitHub</a>

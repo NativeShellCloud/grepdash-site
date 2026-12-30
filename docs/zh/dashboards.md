@@ -1,11 +1,11 @@
 ---
 title: "GrepDash HCL 看板格式参考"
-description: "用 HCL 编写 GrepDash 看板：dashboard、variable、row、panel 块，面板类型与属性，宏，变量与多选格式，文件夹，以及可拖动面板的编辑器。"
+description: "用 HCL 编写 GrepDash 看板：dashboard、variable、row、panel 块，面板类型与属性，宏，变量与多选格式，文件夹，以及支持拖拽布局的编辑器。"
 ---
 
-# 用 HCL 写看板
+# HCL 看板
 
-GrepDash 的看板就是一段 HCL 文本：一个 `dashboard` 块，里面是变量和一行行面板，每个面板用 PromQL 或 SQL 查询。HCL 本身就是看板。你可以直接改文本，也可以拖动面板，让 GrepDash 把改动写回 HCL。你可以复制它、放进代码仓库，也可以让 AI 助手来写，再[校验一遍](/zh/mcp#tools)。
+GrepDash 看板就是一份 HCL 文本：一个 `dashboard` 块，内含变量和按行排列的面板，每个面板使用 PromQL、SQL 或查询构建器。HCL 本身就是看板定义：既可以直接编辑文本，也可以拖动面板调整布局，由 GrepDash 把改动写回 HCL。你可以复制它、纳入 Git 版本管理，或让 AI 助手起草并[校验](/zh/mcp#tools)。
 
 ```hcl
 dashboard "service-overview" {
@@ -45,7 +45,7 @@ dashboard "service-overview" {
 
 ## 语法 {#syntax}
 
-GrepDash 支持看板用得到的那部分 HCL：
+GrepDash 支持看板所需的 HCL 子集：
 
 - 带标签的块：`panel "cpu" { … }`
 - 属性：`title = "CPU"`
@@ -58,17 +58,17 @@ GrepDash 支持看板用得到的那部分 HCL：
 
 ## dashboard 块 {#dashboard}
 
-每个看板有且只有一个 `dashboard` 块，块的标签就是看板的 id。
+每个看板有且只有一个 `dashboard` 块，块的标签就是看板的 ID。
 
 | 属性 | 默认值 | 含义 |
 | --- | --- | --- |
-| `title` | 标签 | 显示在列表里和面板上方 |
-| `description` | 无 | 显示在列表里 |
-| `tags` | 无 | 字符串列表，显示在列表里 |
+| `title` | 标签 | 显示在列表和面板上方 |
+| `description` | 无 | 显示在列表中 |
+| `tags` | 无 | 字符串列表，显示在列表中 |
 | `time_range` | `"1h"` | `5m`、`15m`、`30m`、`1h`、`3h`、`6h`、`12h`、`24h`、`2d`、`7d`、`30d` 之一 |
 | `refresh` | `"off"` | `off`、`5s`、`10s`、`30s`、`1m` 之一 |
 
-块里可以放 `variable`、`row` 和 `panel`。不在任何 row 里的面板排在最前面，归入一个没有标题的行。
+块内可包含 `variable`、`row` 和 `panel`。不在任何 row 中的面板排在最前面，归入无标题行。
 
 ## 行 {#rows}
 
@@ -79,20 +79,20 @@ row "Hosts" {
 }
 ```
 
-行的标签就是行标题。`collapsed = true` 表示默认折叠。点行标题可以折叠或展开。
+行的标签即行标题。`collapsed = true` 表示默认折叠。点击行标题可折叠或展开。
 
-面板在 24 列的网格里从左到右排，一行排满就换行，顺序和书写顺序一致。
+面板在 24 列网格中从左到右排列，排满后自动换行，顺序与书写顺序一致。
 
 ## 面板 {#panels}
 
-面板的标签就是它的 id，同一个看板里 id 不能重复。
+面板的标签即其 ID，同一个看板内 ID 不可重复。
 
 | 属性 | 默认值 | 含义 |
 | --- | --- | --- |
-| `title` | id，其中 `_` 和 `-` 换成空格 | 显示在面板顶部 |
+| `title` | ID（其中 `_` 和 `-` 替换为空格） | 显示在面板顶部 |
 | `type` | `"timeseries"` | `timeseries`、`stat`、`table`、`logs`、`bar` 或 `text` |
-| `width` | 12（stat 为 6） | 占 24 列中的几列，1 到 24 |
-| `height` | 8（stat 为 4） | 高度，以 30 点为一行，2 到 40 |
+| `width` | 12（stat 为 6） | 占 24 列中的几列，范围 1 到 24 |
+| `height` | 8（stat 为 4） | 以 30 点为一行的高度，范围 2 到 40 |
 | `description` | 无 | 显示为信息图标上的提示 |
 | `unit` | 无 | 数值的显示单位，例如 `percent`、`ms`、`s`、`bytes`、`reqps`、`ops`、`short` |
 | `decimals` | 无 | 小数位数，0 到 10 |
@@ -127,7 +127,7 @@ promql = "sum(rate(http_requests_total[$__rate_interval]))"
 sql = "SELECT count(*) FROM app_logs WHERE $__timeFilter(ts)"
 ```
 
-一个面板要放多个查询时，重复写 `query` 块。每个块里写 `promql` 或 `sql` 之一，`legend` 可选：
+面板需要多个查询时，重复编写 `query` 块。每个块里写 `promql` 或 `sql` 之一，`legend` 可选：
 
 ```hcl
 panel "latency" {
@@ -271,12 +271,12 @@ GrepDash 也认识 [GreptimeDB Grafana 数据源](https://github.com/GreptimeTea
 
 **Dashboards** 页列出所有看板，显示描述、面板数、标签和最后修改时间。第一次打开 GrepDash 时，列表里有一个示例 **Service overview**。
 
-- **New** 打开编辑器，带一个小看板作为起点。
-- **Import Grafana** 把 Grafana 看板的 JSON 转成 HCL，见[从 Grafana 导入](/zh/grafana-import)。
-- **New folder** 在当前文件夹里新建子文件夹，可以多层嵌套。新建和导入的看板会保存在当前所在的文件夹。
-- 看板那一行末尾的文件夹按钮可以把它移到别的文件夹。
+- **New**：打开编辑器，预置一个最小看板示例。
+- **Import Grafana**：将 Grafana 看板 JSON 转为 HCL，见[从 Grafana 导入](/zh/grafana-import)。
+- **New folder**：在当前文件夹内新建子文件夹，支持多层嵌套。新建和导入的看板保存在当前所在文件夹。
+- 点击看板行尾的文件夹按钮可将其移动到其他文件夹。
 
-看板保存在本机，不存进 GreptimeDB。每个看板查询的是顶栏里当前选中的连接和数据库。
+看板保存在本机，不会写入 GreptimeDB。每个看板查询顶栏中当前选中的连接和数据库。
 
 ### 查看 {#viewing}
 
@@ -291,16 +291,16 @@ GrepDash 也认识 [GreptimeDB Grafana 数据源](https://github.com/GreptimeTea
 - **Graph**（编辑器打开时的视图）用实时数据画出看板，你可以用鼠标摆放面板。
 - **Code** 显示 HCL。
 
-两者是同一个看板：在一边做的改动，切到另一边时就在那里。
+两个视图对应同一份看板：在任一视图中所做的改动，切换后都会立即同步。
 
-#### 在 Graph 视图里摆放面板 {#graph-view}
+#### 在 Graph 视图中摆放面板 {#graph-view}
 
-- **移动**：按住面板的标题栏拖动。放在另一个面板的左半边，就落在它前面；放在右半边，就落在它后面。放在某一行的标题上，就放到那一行的末尾。用键盘时，聚焦标题栏，按 `Alt+←` 或 `Alt+→` 向前或向后移动一格，可以跨行。
-- **调整大小**：拖动面板右下角。宽度按 24 列对齐，高度按 30 点一行对齐，范围同 [`width` 和 `height`](#panels)。手机大小的窗口里不显示这个把手。
-- **删除**：点面板标题栏里的 **×**。
-- **撤销**：**Undo** 一步一步撤回这些改动。
+- **移动**：按住面板标题栏拖动。拖到另一面板的左半部分时放在其前面，拖到右半部分时放在其后面；拖到某行标题上则追加到该行末尾。使用键盘时，聚焦标题栏并按 `Alt+←` 或 `Alt+→` 向前或向后移动一格，可跨行。
+- **调整大小**：拖动面板右下角。宽度按 24 列对齐，高度按 30 点一行对齐，范围同 [`width` 和 `height`](#panels)。窄窗口下不显示该把手。
+- **删除**：点击面板标题栏中的 **×**。
+- **撤销**：**Undo** 逐步撤回上述布局改动。
 
-每个改动都会立刻以一次小的文本编辑写进 HCL：移动会搬动面板的块（连同它上方紧挨着的注释），调整大小会设置 `width` 和 `height`，删除会去掉这个块。文件的其他部分保持你写的样子，注释也不会丢。每次改动都有提示，比如 **Moved p99 latency** 或 **cpu: 12 of 24 columns wide, 8 high**。
+每次改动都会立即以最小范围的文本编辑写回 HCL：移动会搬动该面板块（连同其上方紧邻的注释），调整大小会更新 `width` 和 `height`，删除会移除该块。文件其余部分保持原样，注释不会丢失。每次改动均有提示，例如 **Moved p99 latency** 或 **cpu: 12 of 24 columns wide, 8 high**。
 
 HCL 有错误时，Graph 视图显示 **The dashboard shows once its HCL reads**，给出第一个错误，并提供 **Show the code**，在出错的行打开 Code 视图。
 

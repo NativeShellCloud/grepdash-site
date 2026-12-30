@@ -1,18 +1,18 @@
 ---
-title: "GrepDash 常见问题"
-description: "GrepDash 常见问题的解决办法：macOS 拒绝打开应用、连接错误、本机 GreptimeDB 安装失败、链路页为空，以及 MCP 拒绝写入。"
+title: "GrepDash 故障排查"
+description: "GrepDash 常见故障排查与解决方法：macOS 拦截打开应用、连接错误、本机 GreptimeDB 安装失败、链路页为空及 MCP 拒绝写入。"
 ---
 
-# 常见问题
+# 故障排查
 
-先找到现象，再看原因和解决办法。如果这里没有你的问题，请[提一个 issue](https://github.com/NativeShellCloud/GrepDash/issues)，写明你做了什么、发生了什么。
+先找到对应现象，再查看原因和解决方法。如果此处未覆盖你的问题，请[提交 issue](https://github.com/NativeShellCloud/GrepDash/issues)，说明操作步骤与实际现象。
 
 ## 打开应用 {#opening}
 
-| 现象 | 原因和解决办法 |
+| 现象 | 原因和解决方法 |
 | --- | --- |
-| macOS 提示无法打开 GrepDash，或无法检查其是否包含恶意软件 | 应用只做了 ad hoc 签名，没有经过 Apple 公证。右键点 `GrepDash.app`，选 **打开**，再点一次 **打开**。如果 macOS 仍然拒绝，打开 **系统设置 → 隐私与安全性**，在关于 GrepDash 的提示旁点 **仍要打开**。只需操作一次。见[首次打开](/zh/getting-started#first-open) |
-| 没有 Intel Mac 版，也没有 ARM 架构的 Windows 或 Linux 版 | 目前只发布 Apple 芯片的 macOS、x64 的 Windows 和 x64 的 Linux 版。GrepDash 用 [NSH](https://nsh.dev) 构建，想自己构建请看仓库的 README |
+| macOS 提示无法打开 GrepDash，或无法检查其是否包含恶意软件 | 应用仅做 ad hoc 签名，未经 Apple 公证。右键点击 `GrepDash.app`，选择 **打开**，再次点击 **打开**。若 macOS 仍拦截，打开 **系统设置 → 隐私与安全性**，在关于 GrepDash 的提示旁点击 **仍要打开**。只需操作一次。见[首次打开](/zh/getting-started#first-open) |
+| 没有 Intel Mac 版，也没有 ARM 架构的 Windows 或 Linux 版 | 目前仅发布 Apple 芯片的 macOS、Windows（x86-64）和 Linux（x86-64）版。GrepDash 使用 [NSH](https://nsh.dev) 构建，如需自行构建请查阅仓库 README |
 
 ## 连接 {#connecting}
 
@@ -47,7 +47,7 @@ description: "GrepDash 常见问题的解决办法：macOS 拒绝打开应用、
 
 | 现象 | 原因和解决办法 |
 | --- | --- |
-| **Fix the errors before saving** | HCL 有错误。错误按行列在编辑器下方，点一条可以跳到对应行。见[用 HCL 写看板](/zh/dashboards) |
+| **Fix the errors before saving** | HCL 有错误。错误按行列在编辑器下方，点击某条可跳到对应行。见 [HCL 看板](/zh/dashboards) |
 | 打开看板时显示 **This dashboard's HCL has errors** | 点 **Edit HCL**，修正列出的那些行 |
 | 面板显示 **No data** | 查询在该时间范围内没有返回数据。试试更长的范围，或者在 **Data → SQL** 或 **Metrics** 里执行这个查询 |
 | 面板显示红色错误 | GreptimeDB 拒绝了这个查询，信息来自 GreptimeDB。检查表名和列名，像 `"level"` 这样的标识符要用双引号括起来 |
@@ -62,7 +62,7 @@ description: "GrepDash 常见问题的解决办法：macOS 拒绝打开应用、
 | **Traces** 页显示 **No traces in this database** | 该页读取 `opentelemetry_traces` 表，GreptimeDB 收到 OTLP 链路时才会创建它。把链路发到 GreptimeDB 的 `/v1/otlp/v1/traces`，使用 protobuf 格式并带上请求头 `x-greptime-pipeline-name: greptime_trace_v1`；或者切换到有链路数据的数据库。[演示数据](/zh/getting-started#demo-data)会把链路写进 `public` |
 | **Logs** 页显示 **No log tables** | 数据库里没有同时带时间戳列和文本列的表。用 **Data → Write** 写入日志，或者用[导入 JSON 日志](/zh/tasks#import-json-logs)任务 |
 | **… has no timestamp and text columns to read as logs** | 选中的表不能当作日志读。换一张表 |
-| 日志详情里没有 **View trace** | 这行日志没有 trace id 列（`trace_id`、`traceid` 或 `trace`），或者数据库里没有 `opentelemetry_traces` 表 |
+| 日志详情里没有 **View trace** | 这行日志没有 trace ID 列（`trace_id`、`traceid` 或 `trace`），或者数据库里没有 `opentelemetry_traces` 表 |
 | 链路的日志按钮打开了空的 **Logs** 页 | 它打开的是 `app_logs` 表，并按 `trace_id` 过滤。如果你的日志在别的表里，在 **Logs** 页的表菜单里选那张表，WHERE 条件会保留 |
 | **Live tail stopped** | 实时追踪时有一次读取失败，信息里说明了原因。点 **Live tail** 重新开始 |
 
@@ -80,7 +80,7 @@ description: "GrepDash 常见问题的解决办法：macOS 拒绝打开应用、
 | 信息 | 原因和解决办法 |
 | --- | --- |
 | **The GrepDash … release has no MCP server for …. Releases after 0.1.0 include one.** | **Install MCP server** 下载的是与应用同版本的服务，而 GrepDash 0.1.0 发布时没有附带它。升级 GrepDash，或者[从源码运行服务](/zh/mcp#from-source) |
-| **GrepDash publishes no MCP server for … on ….** | 发布页提供 Windows x86_64、Linux x86_64 和 Apple 芯片 macOS 版的服务。其他平台请用 Bun [从源码运行](/zh/mcp#from-source) |
+| **GrepDash publishes no MCP server for … on ….** | 发布页提供 Windows（x86-64）、Linux（x86-64）和 Apple 芯片 macOS 版的服务端程序。其他平台请用 Bun [从源码运行](/zh/mcp#from-source) |
 | **The MCP server is in use: quit the assistants that run it, then try again** | 有助手正在运行旧版本，而 Windows 不能替换正在运行的程序。退出它，再点一次 **Update to …**，然后重新启动助手 |
 | **Dangerous operation blocked: Forbidden `…` operation. This server is read-only; start it with --allow-write true to change data.** | 服务默认只读，而这个查询会写入。需要写入时，用 `--allow-write true` 启动服务。见[安全](/zh/mcp#safety) |
 | **… changes server state and is refused in read-only mode. Start the server with --allow-write true to allow it.** | `create_pipeline`、`delete_pipeline` 和 `apply_draft` 需要 `--allow-write true` |

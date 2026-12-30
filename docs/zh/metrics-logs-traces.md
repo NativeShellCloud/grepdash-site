@@ -5,7 +5,7 @@ description: "用 GrepDash 的 Metrics 页跑 PromQL，用 Logs 页把任意表�
 
 # 指标、日志与链路
 
-侧边栏的 **Observe**（观测）分组里有四个页面：**Dashboards**（见[用 HCL 写看板](/zh/dashboards)）、**Metrics**、**Logs** 和 **Traces**。每个页面查询的都是顶栏里选中的连接和数据库。在某个页面上设置的查询、时间范围和过滤条件，切到别的页面再回来时仍然保留。
+侧边栏的 **Observe**（观测）分组包含四个页面：**Dashboards**（见 [HCL 看板](/zh/dashboards)）、**Metrics**、**Logs** 和 **Traces**。每个页面查询顶栏中选中的连接和数据库。在某个页面设置的查询、时间范围和过滤条件，切换页面后再返回时仍会保留。
 
 ## 指标 {#metrics}
 
@@ -18,7 +18,7 @@ description: "用 GrepDash 的 Metrics 页跑 PromQL，用 Logs 页把任意表�
 - GreptimeDB 的 Prometheus API 报告的指标名，比如通过 Prometheus remote write 写入的表；
 - 所有带数值字段的表。只有一个数值字段的表按表名列出；有多个数值字段的表，每个字段列一次，写作 `table{__field__="field"}`，这是 GreptimeDB 的 PromQL 读取多字段表中某个字段的写法。
 
-在 **Search metrics** 里输入文字可以过滤列表。点一个名字就会查询它。
+在 **Search metrics** 中输入文字可以过滤列表。点击名称即可执行查询。
 
 ### 执行查询
 
@@ -72,9 +72,9 @@ WHERE 那一行末尾的 SQL 按钮，会在 **Data → SQL** 里打开本页执
 
 ### 日志详情
 
-点一行日志可以打开详情：级别、时间、消息，以及其他所有列。复制按钮把这行日志复制为 JSON。
+点击一行日志可查看详情：级别、时间、消息及其他所有列。复制按钮将这行日志复制为 JSON。
 
-如果这行日志有 trace id，并且数据库里有 `opentelemetry_traces` 表，点 **View trace** 会在 **Traces** 页打开这条链路。在日志视图里点 trace id 效果相同。
+如果该行日志包含 trace ID 且数据库中有 `opentelemetry_traces` 表，点击 **View trace** 会在 **Traces** 页打开该链路。在日志视图中直接点击 trace ID 效果相同。
 
 ## 链路 {#traces}
 
@@ -93,17 +93,17 @@ WHERE 那一行末尾的 SQL 按钮，会在 **Data → SQL** 里打开本页执
 
 点 **Search**。列表最多显示 100 条链路，包括根 span、耗时、span 数、错误数和开始时间。有错误的链路显示为红色。搜索完成后，GrepDash 会打开第一条有错误的链路；没有的话打开第一条。
 
-要按 id 打开链路，把 id 粘贴到 **Go to trace ID…** 里，然后回车。
+要按 ID 打开链路，将 ID 粘贴到 **Go to trace ID…** 后回车。
 
-过滤条件那一行末尾的 SQL 按钮，会在 **Data → SQL** 里打开搜索用的查询。
+过滤条件行末尾的 SQL 按钮会在 **Data → SQL** 中打开搜索查询。
 
 ### 链路视图
 
-链路视图显示根 span、耗时、span 数、服务数和错误数，以及各 span 的瀑布图，并标出关键路径。如果有失败的 span，GrepDash 会选中最深的那个。
+链路视图显示根 span、耗时、span 数、服务数和错误数，以及各 span 的瀑布图并标出关键路径。如果有失败的 span，GrepDash 会默认选中最深的一个。
 
-点一个 span，瀑布图下方会显示它的服务、类型（kind）、各项 id、开始时间、属性和事件。
+点击某个 span，瀑布图下方会显示其服务、类型（kind）、各项 ID、开始时间、属性和事件。
 
-链路标题旁边的按钮用来复制 trace id，以及打开这条链路的日志：跳到 **Logs** 页，表为 `app_logs`，条件为 `"trace_id" = '<id>'`。
+链路标题旁的按钮用于复制 trace ID，以及打开该链路的日志：跳转到 **Logs** 页，选中 `app_logs` 表并带上条件 `"trace_id" = '<id>'`。
 
 ### 服务拓扑
 

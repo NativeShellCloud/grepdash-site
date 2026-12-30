@@ -1,6 +1,6 @@
 ---
 title: "Start a task: step-by-step data tools in GrepDash"
-description: "GrepDash task templates: import JSON logs, aggregate over time, browse a table, find anomalies, search logs, set retention. Edit steps, preview, then write."
+description: "GrepDash task templates: import JSON logs, aggregate over time, browse a table, find anomalies, search logs, and set data retention. Edit steps, preview, then write."
 ---
 
 # Start a task
@@ -24,7 +24,7 @@ Click a task's card to open it. The card lists the task's steps, and shows **dra
 
 The task view has three parts:
 
-- **Steps**, on the left: the sequence, connected top to bottom. Each step shows its title and a summary of its settings. A step with problems shows a red mark and their count. Above the steps is the connection, database and revision the draft works on.
+- **Steps**, on the left: the sequence, connected top to bottom. Each step shows its title and a summary of its settings. A step with problems shows a red mark and their count. Above the steps are the connection, database, and revision the draft uses.
 - **Settings**, top right: the selected step's settings, with its sample input and output below them. For an import these are the first records; for the other tasks, the columns that reach the step and leave it.
 - **Run**, bottom right: the query or preview, its results, and the task's actions.
 
@@ -53,7 +53,7 @@ Steps: **File or pasted records** → **Map fields** → **Parse timestamp** →
 | **File or pasted records** | NDJSON (one object per line) or a JSON array. Paste it, click **Open file…**, or click **Example** for sample logs |
 | **Map fields** | For each field: keep or drop it, its column name, its type (`string`, `int64`, `float64`, `boolean`, `json`) and whether it is a tag or a field. Fields named like `service`, `host`, `level`, `env` or `region` start as tags |
 | **Parse timestamp** | The field that becomes the time index, and its format: RFC 3339, or epoch seconds, milliseconds, microseconds or nanoseconds |
-| **Target table** | The table to write to (`imported_logs` by default) and **Save the pipeline as**, which defaults to `import_<table>`. Names starting `greptime_` are reserved |
+| **Target table** | The table to write to (`imported_logs` by default) and **Save the pipeline as**, which defaults to `import_<table>`. Names starting with `greptime_` are reserved |
 
 GrepDash maps the records as you edit and shows the rows on the right. A value that doesn't fit is listed with its record number, field and reason, for example `latency_ms: "fast" is not a number`. Type a correction next to it and click **Apply**: the change goes into the records themselves.
 
@@ -137,12 +137,12 @@ Follows [3+ billion rows per experiment: moving from InfluxDB to GreptimeDB](htt
 
 Steps: **Table or database** → **Keep data for**.
 
-- **Table or database**: **One table** or **Whole database**. A table's own retention overrides its database's. A table without one follows the database; with neither, data is kept forever.
-- **Keep data for**: `1d`, `7d`, `30d`, `90d`, `365d`, `forever`, or **follow database** (for a table) / **unset** (for a database). **Or a duration** takes your own, such as `12h`, `2w` or `1h 30m`. GrepDash does not set `instant`.
+- **Table or database**: **One table** or **Whole database**. A table's own retention overrides its database's. A table without one inherits its database's retention; with neither set, data is kept forever.
+- **Keep data for**: `1d`, `7d`, `30d`, `90d`, `365d`, `forever`, or **follow database** (for a table) / **unset** (for a database). **Or a duration** accepts custom values such as `12h`, `2w`, or `1h 30m`. GrepDash does not set `instant`.
 
-When you choose a target, GrepDash reads its current retention with `SHOW CREATE TABLE` or `SHOW CREATE DATABASE` and says what it is. **Check again** reads it again. The statement GrepDash will run is shown under **The change**: `ALTER TABLE … SET 'ttl' = '…'`, or `UNSET 'ttl'`.
+When you choose a target, GrepDash reads its current retention with `SHOW CREATE TABLE` or `SHOW CREATE DATABASE` and displays it. **Check again** refreshes it. The statement GrepDash will run appears under **The change**: `ALTER TABLE … SET 'ttl' = '…'`, or `UNSET 'ttl'`.
 
-GreptimeDB 1.3 can't alter a database by a quoted name. GrepDash writes a database name such as `public` or `app_logs` bare. For a name that needs quotes, such as one with capitals or a dash, it warns that the change may fail.
+GreptimeDB 1.3 cannot alter a database using a quoted name. GrepDash writes plain names such as `public` or `app_logs` unquoted. For names that require quoting—such as those with uppercase letters or hyphens—it warns that the change may fail.
 
 Nothing changes until you click **Apply retention**. GrepDash then asks first, saying what will happen, for example **Delete data older than 30d in app_logs?** Deleted rows can't be restored. GreptimeDB removes expired rows in the background, so a deletion may not show at once.
 

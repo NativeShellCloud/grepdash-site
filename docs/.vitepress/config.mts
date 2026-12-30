@@ -73,8 +73,8 @@ type LanguageCode = (typeof languages)[number]['code']
 type Labels = Record<LanguageCode, string>
 
 const imageAlts: Labels = {
-  en: 'The GrepDash window: a dashboard of GreptimeDB metrics with its HCL source beside it',
-  zh: 'GrepDash 窗口：一份 GreptimeDB 指标看板，旁边是它的 HCL 源码',
+  en: 'GrepDash window showing a GreptimeDB metrics dashboard alongside its HCL source',
+  zh: 'GrepDash 窗口：一份 GreptimeDB 指标看板及其 HCL 源码',
 }
 const docsLabels: Labels = { en: 'Docs', zh: '文档' }
 
@@ -93,14 +93,14 @@ const sidebarGroups: Array<{ text: Labels; pages: Array<[string, Labels]> }> = [
       ['dashboards', { en: 'Dashboards in HCL', zh: 'HCL 看板' }],
       ['query-builder', { en: 'Query builder', zh: '查询构建器' }],
       ['grafana-import', { en: 'Import from Grafana', zh: '从 Grafana 导入' }],
-      ['metrics-logs-traces', { en: 'Metrics, logs and traces', zh: '指标、日志与链路' }],
+      ['metrics-logs-traces', { en: 'Metrics, logs, and traces', zh: '指标、日志与链路' }],
     ],
   },
   {
     text: { en: 'Data tools', zh: '数据工具' },
     pages: [
       ['tasks', { en: 'Start a task', zh: '开始任务' }],
-      ['data', { en: 'Tables, SQL, write, pipelines and flows', zh: '表、SQL、写入、Pipeline 与 Flow' }],
+      ['data', { en: 'Tables, SQL, write, pipelines, and flows', zh: '表、SQL、写入、Pipeline 与 Flow' }],
     ],
   },
   {
@@ -108,7 +108,7 @@ const sidebarGroups: Array<{ text: Labels; pages: Array<[string, Labels]> }> = [
     pages: [
       ['mcp', { en: 'MCP server', zh: 'MCP 服务' }],
       ['settings', { en: 'Settings and shortcuts', zh: '设置与快捷键' }],
-      ['troubleshooting', { en: 'Troubleshooting', zh: '常见问题' }],
+      ['troubleshooting', { en: 'Troubleshooting', zh: '故障排查' }],
     ],
   },
 ]
@@ -123,7 +123,7 @@ function sidebar(lang: LanguageCode): DefaultTheme.SidebarItem[] {
 
 export default defineConfig({
   title: 'GrepDash Docs',
-  description: 'Guides and reference for GrepDash, an unofficial desktop workspace for GreptimeDB metrics, logs, traces and dashboards.',
+  description: 'Guides and reference for GrepDash, an unofficial desktop workspace for GreptimeDB metrics, logs, traces, and dashboards.',
   base: `${pathPrefix}docs/`,
   // Beside the product page: scripts/build.sh copies home/ around this.
   outDir: '../dist/grepdash-site/docs',
@@ -253,7 +253,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: 'GrepDash 文档',
-      description: 'GrepDash 的使用指南与参考：一个非官方的 GreptimeDB 桌面工作台，用来看指标、日志、链路和看板。',
+      description: 'GrepDash 使用指南与参考：非官方的 GreptimeDB 桌面工作台，覆盖指标、日志、链路、看板与数据任务。',
       themeConfig: {
         nav: [
           { text: '官网', link: `${home}zh/` },
@@ -273,7 +273,7 @@ export default defineConfig({
         darkModeSwitchTitle: '切换到深色主题',
         notFound: {
           title: '页面未找到',
-          quote: '这个页面不存在。回到文档首页，或者用搜索找找。',
+          quote: '该页面不存在。请返回文档首页，或使用搜索查找。',
           linkLabel: '返回文档首页',
           linkText: '返回文档首页',
         },
@@ -348,7 +348,7 @@ export default defineConfig({
     const llms = [
       '# GrepDash documentation',
       '',
-      '> Guides and reference for GrepDash, an unofficial desktop workspace for GreptimeDB: dashboards as HCL, metrics, logs, traces, data tasks and an MCP server.',
+      '> Guides and reference for GrepDash, an unofficial desktop workspace for GreptimeDB: HCL dashboards, metrics, logs, traces, data tasks, and an MCP server.',
       '',
       'Every page is also served as Markdown: add `.md` to its address. All of a language\'s pages are in one file, `llms-full.txt`.',
       '',

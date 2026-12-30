@@ -1,6 +1,6 @@
 ---
 title: "Install GrepDash and connect it to GreptimeDB"
-description: "Download GrepDash for Windows, macOS or Linux, open it the first time, connect to GreptimeDB, load demo data and tour the pages in five minutes."
+description: "Download GrepDash for Windows, macOS, or Linux, open it for the first time, connect to GreptimeDB, load demo data, and tour the pages in five minutes."
 ---
 
 # Install and connect
@@ -13,11 +13,11 @@ Download the archive for your system from the [latest release](https://github.co
 
 | System | File |
 | --- | --- |
-| macOS, Apple silicon | `GrepDash-0.4.0-macos-arm64.zip` |
-| Windows, x64 | `GrepDash-0.4.0-windows-x86_64.zip` |
-| Linux, x64 | `GrepDash-0.4.0-linux-x86_64.tar.gz` |
+| macOS (Apple silicon) | `GrepDash-0.4.0-macos-arm64.zip` |
+| Windows (x86-64) | `GrepDash-0.4.0-windows-x86_64.zip` |
+| Linux (x86-64) | `GrepDash-0.4.0-linux-x86_64.tar.gz` |
 
-The release also has `SHA256SUMS`, with one SHA-256 per archive. To check a download, hash it and compare the result with its line in `SHA256SUMS`:
+The release also includes `SHA256SUMS` with one SHA-256 hash per archive. To verify a download, hash it and compare the output against its line in `SHA256SUMS`:
 
 ```sh
 shasum -a 256 GrepDash-0.4.0-macos-arm64.zip          # macOS
@@ -25,22 +25,22 @@ sha256sum GrepDash-0.4.0-linux-x86_64.tar.gz          # Linux
 certutil -hashfile GrepDash-0.4.0-windows-x86_64.zip SHA256   # Windows
 ```
 
-There is no Intel macOS build and no ARM build for Windows or Linux.
+No Intel macOS build or ARM builds for Windows and Linux are published.
 
-## 2. Open it the first time {#first-open}
+## 2. Open it for the first time {#first-open}
 
 ### macOS
 
-1. Unzip the archive. It holds `GrepDash.app`.
+1. Unzip the archive to extract `GrepDash.app`.
 2. Move `GrepDash.app` to **Applications**.
-3. Open it. The first time, macOS refuses: the app is ad hoc signed and not notarized by Apple.
-4. Allow it once. Right-click (or Control-click) `GrepDash.app` and choose **Open**, then **Open** again. If macOS still refuses, open **System Settings → Privacy & Security**, scroll to the message about GrepDash and click **Open Anyway**.
+3. Open it. On first launch, macOS blocks the app because it is ad hoc signed and not notarized by Apple.
+4. Allow it once: right-click (or Control-click) `GrepDash.app` and choose **Open**, then **Open** again. If macOS still blocks it, open **System Settings → Privacy & Security**, scroll to the message about GrepDash, and click **Open Anyway**.
 
 After that, GrepDash opens like any other app.
 
 ### Windows
 
-Extract the zip and run `GrepDash\GrepDash.exe`. The app runs from the extracted folder; there is no installer.
+Extract the ZIP archive and run `GrepDash\GrepDash.exe`. The app runs directly from the extracted folder; there is no installer.
 
 ### Linux
 
@@ -66,9 +66,9 @@ GrepDash starts with one connection, **Local**:
 | Username and password | empty (no authentication) |
 | Timezone | this computer's UTC offset, such as `+08:00` |
 
-The dot in the top bar shows the connection. It reads **Connecting…** while GrepDash checks, **Disconnected** when the check fails, and turns green when GreptimeDB answers. Hover over it to see the version and address, or the error. Click it when it is red to open **Settings**.
+The dot in the top bar shows the connection status. It reads **Connecting…** while GrepDash checks, **Disconnected** when the check fails, and turns green when GreptimeDB answers. Hover over it to see the version and address, or the error. Click it when red to open **Settings**.
 
-To use another GreptimeDB, open **Settings**, edit the connection or click **Add**, then **Test connection** and **Save**. See [Settings](/settings#connections) for every field.
+To connect to another GreptimeDB, open **Settings**, edit the connection or click **Add**, then **Test connection** and **Save**. See [Settings](/settings#connections) for every field.
 
 ### Nothing answers on localhost {#no-greptimedb}
 
@@ -76,7 +76,7 @@ If the connection points at `localhost` and nothing answers, a banner appears ab
 
 > Nothing answers at `http://localhost:4000`. GrepDash can install GreptimeDB on this computer and start it.
 
-Click **Set up GreptimeDB** to open **Settings → GreptimeDB on this computer**. From there GrepDash can download the official GreptimeDB release, check it, start it and connect to it. See [GreptimeDB on this computer](/local-greptimedb). Click **×** to hide the banner.
+Click **Set up GreptimeDB** to open **Settings → GreptimeDB on this computer**. From there GrepDash can download the official GreptimeDB release, verify it, start it, and connect to it. See [GreptimeDB on this computer](/local-greptimedb). Click **×** to dismiss the banner.
 
 You can also start GreptimeDB yourself, for example with Docker:
 
@@ -122,12 +122,12 @@ The script sends no username or password.
 
 The sidebar has two groups, **Observe** and **Data tools**, with **Settings** at the bottom.
 
-1. **Dashboards** lists one example, **Service overview**. Open it. With demo data it shows requests, error rate, latency, CPU by host and recent errors. Click **Edit** to drag, resize and remove its panels in **Graph** view, or switch to **Code** to see the HCL behind it. See [Dashboards in HCL](/dashboards).
+1. **Dashboards** lists one example, **Service overview**. Open it. With demo data, it shows requests, error rate, latency, CPU by host, and recent errors. Click **Edit** to drag, resize, or remove panels in **Graph** view, or switch to **Code** to see the HCL behind it. See [Dashboards in HCL](/dashboards).
 2. **Metrics** lists metric names and tables with numeric columns. Click `host_stats{__field__="cpu"}`, then click the `host` label chip and pick a value to narrow the query. See [Metrics](/metrics-logs-traces#metrics).
 3. **Logs** opens `app_logs`. Type a word in **Search messages…**, or a SQL condition such as `"level" = 'error'` in the **WHERE** field, and press Enter. Click a line, then **View trace**. See [Logs](/metrics-logs-traces#logs).
 4. **Traces** lists recent traces and opens one with errors first. Click **Service map** to see how the five services call each other. See [Traces](/metrics-logs-traces#traces).
 5. **Start a task** offers six templates. Open **Aggregate over time**, choose `host_stats` as the source table, then click **Preview**. Nothing is created until you click **Create continuous aggregation**. See [Start a task](/tasks).
-6. **Data** has five tabs: **Tables**, **SQL**, **Write**, **Pipelines** and **Flows**. In **Tables**, pick `app_logs` and click **Query table**. See [Data](/data).
+6. **Data** has five tabs: **Tables**, **SQL**, **Write**, **Pipelines**, and **Flows**. In **Tables**, pick `app_logs` and click **Query table**. See [Data](/data).
 
 ## Where to go next
 
