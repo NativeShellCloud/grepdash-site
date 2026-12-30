@@ -16,7 +16,7 @@ hero:
       link: /zh/getting-started
     - theme: alt
       text: 了解 GrepDash
-      link: https://nativeshellcloud.github.io/grepdash-site/zh/
+      link: https://nativeshellcloud.github.io/GrepDash/zh/
 features:
   - title: 安装与连接
     details: 下载 Windows、macOS 或 Linux 桌面版，连接 GreptimeDB 并写入演示数据。
