@@ -279,7 +279,7 @@ export default defineConfig({
         },
         footer: {
           message: 'GrepDash 是社区项目，与 Greptime 无关联。',
-          copyright: '<a href="https://nativeshell.cloud/">NativeShellCloud</a>',
+          copyright: '<a href="https://nativeshell.cloud/">Native Shell Cloud</a>',
         },
       },
     },
@@ -291,7 +291,7 @@ export default defineConfig({
     socialLinks: [{ icon: 'github', link: repository }],
     footer: {
       message: 'GrepDash is a community project, not affiliated with Greptime.',
-      copyright: '<a href="https://nativeshell.cloud/">NativeShellCloud</a>',
+      copyright: '<a href="https://nativeshell.cloud/">Native Shell Cloud</a>',
     },
     search: {
       provider: 'local',

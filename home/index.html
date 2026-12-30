@@ -121,16 +121,22 @@
     </h1>
     <p class="lede">GrepDash is a desktop app for GreptimeDB. Write dashboards as code, follow a request from metric to log to trace, and preview data changes before writing.</p>
     <div class="get">
-      <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>Download GrepDash</span></a>
+      <div class="get-actions">
+        <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>Download GrepDash</span></a>
+        <a class="button quiet" href="/GrepDash/docs/">Docs</a>
+      </div>
       <p class="get-note"><span data-download-note>Version {{VERSION}} for Windows, macOS, and Linux.</span> <a href="https://github.com/NativeShellCloud/GrepDash/releases/latest">All downloads</a>. Unofficial community project.</p>
     </div>
   </div>
 
   <div class="wrap demo">
-    <div class="demo-tabs" role="tablist" aria-label="Demos">
-      <button type="button" role="tab" id="tab-dash" aria-controls="app-window" aria-selected="true" data-demo-tab="dash">Dashboards</button>
-      <button type="button" role="tab" id="tab-task" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="task">Start a task</button>
-      <button type="button" role="tab" id="tab-mcp" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="mcp">MCP server</button>
+    <div class="demo-bar">
+      <div class="demo-tabs" role="tablist" aria-label="Demos">
+        <button type="button" role="tab" id="tab-dash" aria-controls="app-window" aria-selected="true" data-demo-tab="dash">Dashboards</button>
+        <button type="button" role="tab" id="tab-task" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="task">Start a task</button>
+        <button type="button" role="tab" id="tab-mcp" aria-controls="app-window" aria-selected="false" tabindex="-1" data-demo-tab="mcp">MCP server</button>
+      </div>
+      <span class="demo-cue"><i class="cue-dot" aria-hidden="true"></i>Interactive preview — click inside</span>
     </div>
 
     <div class="app" id="app-window" data-app role="tabpanel" aria-labelledby="tab-dash">
@@ -330,6 +336,11 @@ dashboard "service-overview" {
           <h2>Dashboards you can read in a review</h2>
           <p>A GrepDash dashboard is a plain HCL file. Drag panels into place and the HCL updates, or edit the HCL directly. Errors are reported by line before you save.</p>
         </div>
+        <div class="code-frame">
+          <div class="code-bar">
+            <span class="code-title">service-overview.hcl</span>
+            <button type="button" class="code-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy</span></button>
+          </div>
 <pre class="code"><code><span class="k">panel</span> <span class="s">"cpu"</span> {
   type = <span class="s">"timeseries"</span>
   <span class="k">builder</span> {
@@ -341,6 +352,7 @@ dashboard "service-overview" {
     filters    = [{ column = <span class="s">"host"</span>, op = <span class="s">"="</span>, value = <span class="s">"$host"</span> }]
   }
 }</code></pre>
+        </div>
       </div>
       <dl class="facts">
         <dt>PromQL, SQL, or no query language</dt>
@@ -389,9 +401,15 @@ dashboard "service-overview" {
           <h2>Give your agent the same view</h2>
           <p>GrepDash's MCP server lets Claude Code, Claude Desktop, and editors query GreptimeDB, validate dashboards, and draft tasks. Install it from <b>Settings → AI assistants (MCP)</b> and copy the generated configuration for your active connection.</p>
         </div>
+        <div class="code-frame">
+          <div class="code-bar">
+            <span class="code-title">Terminal</span>
+            <button type="button" class="code-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy</span></button>
+          </div>
 <pre class="code"><code><span class="c"># Settings → AI assistants (MCP) → Install MCP server, then:</span>
 claude mcp add grepdash -- /path/to/grepdash-mcp \
   --url http://localhost:4000 --database public</code></pre>
+        </div>
         <a class="more" href="/GrepDash/docs/mcp">Set up the MCP server</a>
       </div>
       <div>
@@ -444,7 +462,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
       </div>
       <div class="get">
         <a class="button" data-download href="https://github.com/NativeShellCloud/GrepDash/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span data-download-label>Download GrepDash</span></a>
-        <p class="get-note"><a href="/GrepDash/docs/getting-started">Getting started</a></p>
+        <a class="button secondary" href="/GrepDash/docs/getting-started">Getting started</a>
       </div>
     </div>
   </section>
@@ -457,7 +475,7 @@ claude mcp add grepdash -- /path/to/grepdash-mcp \
       <a href="/GrepDash/docs/">Docs</a>
       <a href="https://github.com/NativeShellCloud/GrepDash">GitHub</a>
       <a href="https://github.com/NativeShellCloud/GrepDash/releases">Releases</a>
-      <a href="https://nativeshell.cloud/">NativeShellCloud</a>
+      <a href="https://nativeshell.cloud/">Native Shell Cloud</a>
       <a href="/GrepDash/llms.txt">llms.txt</a>
     </nav>
   </div>

@@ -1,8 +1,11 @@
 /* Shared chrome for the hand-authored pages: the language menu closes on an
- * outside click or Escape, and the download buttons point at the package for
- * the reader's system. No network requests, no storage. The version is
- * written in by scripts/build.sh from the latest GrepDash release. */
+ * outside click or Escape, code snippets copy to clipboard with feedback, and
+ * the download buttons point at the package for the reader's system. No
+ * network requests, no storage. The version is written in by scripts/build.sh
+ * from the latest GrepDash release. */
 (() => {
+  const zh = document.documentElement.lang.startsWith('zh');
+
   const menu = document.querySelector('.lang-switch');
   if (menu) {
     const summary = menu.querySelector('summary');
@@ -16,9 +19,62 @@
     });
   }
 
+  const copyText = async (text) => {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fall through to execCommand fallback.
+      }
+    }
+    const prevFocus = document.activeElement;
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '0';
+    area.style.opacity = '0';
+    area.style.pointerEvents = 'none';
+    document.body.append(area);
+    area.focus({ preventScroll: true });
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    if (prevFocus instanceof HTMLElement) prevFocus.focus({ preventScroll: true });
+    return ok;
+  };
+
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    const label = button.querySelector('[data-copy-label]');
+    const idleText = label?.textContent ?? button.textContent;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const frame = button.closest('.code-frame');
+      const code = frame?.querySelector('pre code') ?? frame?.querySelector('pre');
+      const text = code?.textContent?.trimEnd() ?? '';
+      if (!text) return;
+      const ok = await copyText(text);
+      if (!ok) return;
+      button.dataset.copied = 'true';
+      if (label) label.textContent = zh ? '已复制' : 'Copied';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        delete button.dataset.copied;
+        if (label) label.textContent = idleText;
+      }, 1800);
+    });
+  }
+
   const version = '{{VERSION}}';
   if (version.startsWith('{{')) return; // Not built: keep the release page links.
-  const zh = document.documentElement.lang.startsWith('zh');
   const ua = navigator.userAgent;
   const platform = navigator.userAgentData?.platform ?? navigator.platform ?? '';
   // Phones and tablets get the releases page; there is no mobile build.
