@@ -24,9 +24,10 @@ const resolves = (path) => {
   return existsSync(local) && statSync(local).isFile() ? true : existsSync(`${local}.html`)
 }
 
-const pages = walk(out).filter((f) => f.endsWith('.html') && !relative(out, f).startsWith('docs/'))
+const rel = (file) => relative(out, file).replace(/\\/g, '/')
+const pages = walk(out).filter((f) => f.endsWith('.html') && !rel(f).startsWith('docs/'))
 for (const page of pages) {
-  const name = relative(out, page)
+  const name = rel(page)
   const html = readFileSync(page, 'utf8')
   if (name.endsWith('index.html') && !existsSync(page.replace(/\.html$/, '.md'))) problems.push(`${name}: no Markdown twin`)
   if (html.includes('{{VERSION}}')) problems.push(`${name}: {{VERSION}} was not replaced`)
@@ -70,8 +71,27 @@ function strip(html) {
     .trim()
 }
 
-for (const file of ['llms.txt', 'robots.txt', 'sitemap.xml', '404.html', 'og-image.png', '.nojekyll', 'docs/llms.txt']) {
+for (const file of ['site.js', 'index.md', 'zh/index.md']) {
+  const target = join(out, file)
+  if (existsSync(target) && readFileSync(target, 'utf8').includes('{{VERSION}}')) {
+    problems.push(`${file}: {{VERSION}} was not replaced`)
+  }
+}
+
+for (const file of ['llms.txt', 'robots.txt', 'sitemap.xml', '404.html', 'og-image.png', '.nojekyll', 'docs/llms.txt', 'docs/llms-full.txt', 'docs/zh/llms-full.txt', 'docs/sitemap.xml']) {
   if (!existsSync(join(out, file))) problems.push(`missing ${file}`)
+}
+
+const docs404 = join(out, 'docs/404.html')
+if (existsSync(docs404)) {
+  const html404 = readFileSync(docs404, 'utf8')
+  if (!html404.includes('name="robots" content="noindex"')) problems.push('docs/404.html: missing noindex robots meta')
+  if (html404.includes('404.md')) problems.push('docs/404.html: references nonexistent 404.md')
+}
+
+const docsLlms = join(out, 'docs/llms.txt')
+if (existsSync(docsLlms) && readFileSync(docsLlms, 'utf8').includes('- [](')) {
+  problems.push('docs/llms.txt: contains empty link label (check frontmatter parsing)')
 }
 
 if (problems.length) {

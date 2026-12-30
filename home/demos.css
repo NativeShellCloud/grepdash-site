@@ -134,7 +134,7 @@
   width: 22px;
   height: 22px;
 }
-.app-side h4 {
+.app-side .side-group {
   margin: 10px 8px 4px;
   font-size: 11px;
   font-weight: 600;
@@ -414,7 +414,7 @@
   min-width: 0;
   position: relative;
 }
-.panel h5 {
+.panel .panel-title {
   margin: 0 0 4px;
   font-size: 12px;
   font-weight: 600;
@@ -425,7 +425,7 @@
   align-items: flex-start;
   gap: 6px;
 }
-.panel-head h5 {
+.panel-head .panel-title {
   flex: 1;
   min-width: 0;
 }
@@ -647,8 +647,9 @@
 }
 .task-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 4px 10px;
 }
 .task-head b {
   font-size: 14px;
@@ -706,7 +707,11 @@
   border-radius: 9px;
   padding: 12px;
 }
-.step-detail h6 {
+.step-detail > div {
+  min-width: 0;
+  overflow-x: auto;
+}
+.step-detail .detail-head {
   margin: 0 0 6px;
   font-size: 11px;
   font-weight: 600;
@@ -714,7 +719,7 @@
 }
 .field-row {
   display: grid;
-  grid-template-columns: 90px 1fr;
+  grid-template-columns: 90px minmax(0, 1fr);
   align-items: center;
   gap: 6px;
   margin-bottom: 6px;
@@ -758,11 +763,12 @@
 }
 .task-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 .task-actions .note {
-  flex: 1;
+  flex: 1 1 14rem;
   font-size: 12px;
   color: var(--a-muted-fg);
 }
@@ -771,6 +777,7 @@
   border-radius: 9px;
   padding: 10px 12px;
   background: var(--a-muted);
+  overflow-x: auto;
 }
 .result[hidden] {
   display: none;
@@ -903,7 +910,7 @@
   }
   .app-side .logo span,
   .app-side .item span,
-  .app-side h4 {
+  .app-side .side-group {
     display: none;
   }
   .app-side .logo {
@@ -939,7 +946,7 @@
     margin-left: 18px;
   }
   .step-detail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -947,11 +954,22 @@
   .app-side {
     display: none;
   }
+  .app-bar {
+    padding: 8px 10px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .app-bar .btn {
+    padding: 0 8px;
+  }
+  .seg button {
+    padding: 4px 8px;
+  }
   .seg button .ico {
     display: none;
   }
   .app-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

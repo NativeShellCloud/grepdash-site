@@ -47,17 +47,23 @@
     for (const item of $$('[data-nav]')) item.classList.toggle('on', item.dataset.nav === ({ dash: 'dashboards', task: 'tasks', mcp: 'mcp' })[name]);
     $('[data-title]').textContent = ({ dash: 'Service overview', task: 'Start a task', mcp: '' })[name];
     app.dataset.showing = name;
+    app.setAttribute('aria-labelledby', `tab-${name}`);
     $('[data-chrome]').textContent = name === 'mcp' ? 'Terminal' : 'GrepDash';
     if (name === 'mcp') mcp.start();
+    else mcp.stop();
   };
   for (const tab of tabs) {
     tab.addEventListener('click', () => select(tab.dataset.demoTab));
     tab.addEventListener('keydown', (event) => {
       const i = tabs.indexOf(tab);
-      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-      if (!step) return;
+      let nextIdx = -1;
+      if (event.key === 'ArrowRight') nextIdx = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIdx = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIdx = 0;
+      else if (event.key === 'End') nextIdx = tabs.length - 1;
+      if (nextIdx < 0) return;
       event.preventDefault();
-      select(tabs[(i + step + tabs.length) % tabs.length].dataset.demoTab, true);
+      select(tabs[nextIdx].dataset.demoTab, true);
     });
   }
 
@@ -130,6 +136,7 @@
     blocks[name] = chunk.split('\n');
     layout.push(name);
   }
+  const initialLayout = [...layout];
   const hcl = () => [...prefix, ...layout.flatMap((k, i) => (i ? ['', ...blocks[k]] : blocks[k])), ...suffix];
   let fresh = null; // the block to highlight
   const renderEditor = () => {
@@ -223,6 +230,7 @@
     wrap.append(tip);
     const move = (clientX) => {
       const box = chart.getBoundingClientRect();
+      if (!box.width) return;
       const i = Math.max(0, Math.min(MINUTES - 1, Math.round(((clientX - box.left) / box.width) * (MINUTES - 1))));
       const px = (x(i) / W) * box.width;
       cl.setAttribute('x1', x(i));
@@ -258,7 +266,7 @@
       'aria-label': `Move ${titleOf(name)}`,
       title: 'Drag to move; Alt+Left and Alt+Right move it one place',
     }, gripIcon());
-    return el('div', { class: `panel ${width}`, 'data-panel': name }, el('div', { class: 'panel-head' }, el('h5', { text: titleOf(name) }), grip), ...body);
+    return el('div', { class: `panel ${width}`, 'data-panel': name }, el('div', { class: 'panel-head' }, el('div', { class: 'panel-title', text: titleOf(name) }), grip), ...body);
   };
 
   const drawPanel = (name) => {
@@ -469,6 +477,26 @@
       addButton.focus();
     });
   }
+  $('[data-cancel]', dash)?.addEventListener('click', () => {
+    const changed = added.size > 0 || layout.join() !== initialLayout.join();
+    if (!changed) {
+      toast('dash', 'No unsaved changes', '');
+      return;
+    }
+    for (const kind of added) {
+      delete blocks[NAMES[kind]];
+      const item = $(`[data-add="${kind}"]`, dash);
+      if (item) item.disabled = false;
+    }
+    added.clear();
+    history.length = 0;
+    layout = [...initialLayout];
+    fresh = null;
+    undoButton.disabled = true;
+    renderEditor();
+    renderPanels();
+    toast('dash', 'Changes discarded', '');
+  });
   $('[data-save]', dash)?.addEventListener('click', () => toast('dash', 'Dashboard saved', 'service-overview'));
 
   const toast = (pane, title, detail) => {
@@ -541,7 +569,7 @@
     order.forEach((id, i) => {
       if (i) nodes.push(el('span', { class: 'link', 'aria-hidden': 'true' }));
       const s = STEPS[id];
-      const b = el('button', { type: 'button', class: 'step', role: 'tab', 'aria-selected': String(id === current), tabindex: id === current ? '0' : '-1', 'data-step': id }, el('b', { text: s.title }), el('span', { text: s.summary }));
+      const b = el('button', { type: 'button', class: 'step', id: `step-tab-${id}`, role: 'tab', 'aria-controls': 'step-detail-panel', 'aria-selected': String(id === current), tabindex: id === current ? '0' : '-1', 'data-step': id }, el('b', { text: s.title }), el('span', { text: s.summary }));
       b.addEventListener('click', () => {
         current = id;
         renderSteps();
@@ -552,9 +580,11 @@
         if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowLeft')) {
           e.preventDefault();
           tryMoveUp(id);
-        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
           e.preventDefault();
-          const next = order[(at + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length];
+          const next = e.key === 'Home' ? order[0]
+            : e.key === 'End' ? order[order.length - 1]
+              : order[(at + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length];
           current = next;
           renderSteps();
           $(`[data-step="${next}"]`, task)?.focus();
@@ -564,15 +594,16 @@
     });
     row.replaceChildren(...nodes);
     const s = STEPS[current];
+    detail.setAttribute('aria-labelledby', `step-tab-${current}`);
     const io = el('div', {});
-    if (s.input) io.append(el('h6', { text: 'Sample input' }), s.input());
-    if (s.output) io.append(el('h6', { text: 'Sample output', style: s.input ? 'margin-top:10px' : '' }), s.output());
-    if (!s.output) io.append(el('h6', { text: 'Writes to', style: 'margin-top:10px' }), el('div', { class: 'sub', text: 'public.app_logs, through pipeline import_app_logs' }));
+    if (s.input) io.append(el('div', { class: 'detail-head', text: 'Sample input' }), s.input());
+    if (s.output) io.append(el('div', { class: 'detail-head', text: 'Sample output', style: s.input ? 'margin-top:10px' : '' }), s.output());
+    if (!s.output) io.append(el('div', { class: 'detail-head', text: 'Writes to', style: 'margin-top:10px' }), el('div', { class: 'sub', text: 'public.app_logs, through pipeline import_app_logs' }));
     const moveUp = el('button', { type: 'button', class: 'btn ghost', 'data-move-up': '' }, 'Move up');
     moveUp.disabled = order.indexOf(current) <= 1 || current === 'target';
     moveUp.addEventListener('click', () => tryMoveUp(current));
     detail.replaceChildren(
-      el('div', {}, el('h6', { text: s.title }), ...s.settings(), el('div', { style: 'margin-top:8px' }, moveUp)),
+      el('div', {}, el('div', { class: 'detail-head', text: s.title }), ...s.settings(), el('div', { style: 'margin-top:8px' }, moveUp)),
       io,
     );
   };
@@ -610,16 +641,24 @@
     const replay = $('[data-replay]', pane);
     let timer = 0;
     let started = false;
-    const showAll = () => lines.forEach((l) => (l.hidden = false));
+    let playing = false;
+    const showAll = () => {
+      playing = false;
+      lines.forEach((l) => (l.hidden = false));
+    };
     const play = () => {
       clearTimeout(timer);
+      playing = true;
       lines.forEach((l) => {
         l.hidden = true;
         l.classList.remove('show');
       });
       let i = 0;
       const next = () => {
-        if (i >= lines.length) return;
+        if (i >= lines.length) {
+          playing = false;
+          return;
+        }
         const line = lines[i++];
         line.hidden = false;
         line.classList.add('show');
@@ -635,6 +674,10 @@
         if (started) return;
         started = true;
         if (!reduced) play();
+      },
+      stop() {
+        clearTimeout(timer);
+        if (playing) showAll();
       },
     };
   })();

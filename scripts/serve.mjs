@@ -3,9 +3,10 @@
 // status. No dependencies.  node scripts/serve.mjs [port]
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
-import { extname, join, normalize } from 'node:path'
+import { extname, join, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const root = new URL('../dist/', import.meta.url).pathname
+const root = resolve(fileURLToPath(new URL('../dist/', import.meta.url)))
 const port = Number(process.argv[2] ?? 8000)
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -15,14 +16,19 @@ const types = {
 const isFile = async (p) => (await stat(p).catch(() => null))?.isFile() ?? false
 
 createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname))
-  const local = join(root, path)
+  const { pathname } = new URL(req.url, 'http://x')
+  const rawPath = decodeURIComponent(pathname)
+  const local = resolve(root, rawPath.replace(/^\/+/, ''))
+  if (local !== root && !local.startsWith(`${root}${sep}`)) {
+    res.writeHead(403).end('Forbidden')
+    return
+  }
   let file = null
-  for (const candidate of path.endsWith('/') ? [join(local, 'index.html')] : [local, `${local}.html`]) {
+  for (const candidate of rawPath.endsWith('/') ? [join(local, 'index.html')] : [local, `${local}.html`]) {
     if (await isFile(candidate)) { file = candidate; break }
   }
-  if (!file && !path.endsWith('/') && (await isFile(join(local, 'index.html')))) {
-    res.writeHead(301, { Location: `${path}/` }).end()
+  if (!file && !rawPath.endsWith('/') && (await isFile(join(local, 'index.html')))) {
+    res.writeHead(301, { Location: `${pathname}/` }).end()
     return
   }
   const status = file ? 200 : 404

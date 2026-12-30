@@ -23,7 +23,7 @@ const organization = {
   name: 'GrepDash',
   url: home,
   logo: { '@type': 'ImageObject', url: `${home}assets/logo-160.png` },
-  sameAs: [repository],
+  sameAs: [repository, 'https://nativeshell.cloud/', 'https://github.com/NativeShellCloud'],
 }
 const author = {
   '@type': 'Person',
@@ -38,7 +38,8 @@ function pageUrl(relativePath: string): string {
 }
 
 function frontmatter(source: string): (name: string) => string | undefined {
-  const front = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
+  const normalized = source.replace(/\r\n?/g, '\n')
+  const front = normalized.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
   return (name) => front.match(new RegExp(`^${name}:\\s*"?(.*?)"?\\s*$`, 'm'))?.[1]
 }
 
@@ -46,8 +47,9 @@ function frontmatter(source: string): (name: string) => string | undefined {
 // becomes a title and a summary line, and root-relative links get the full
 // address, so the file still works when an assistant fetches it on its own.
 function standaloneMarkdown(source: string, url: string): string {
-  const field = frontmatter(source)
-  let body = source.replace(/^---\n[\s\S]*?\n---\n/, '').trim()
+  const normalized = source.replace(/\r\n?/g, '\n')
+  const field = frontmatter(normalized)
+  let body = normalized.replace(/^---\n[\s\S]*?\n---\n/, '').trim()
   body = body.replace(/\]\(\/(?!\/)/g, `](${site}`)
   const heading = body.match(/^# .*\n/)?.[0]
   if (heading) body = body.slice(heading.length).trim()
@@ -159,6 +161,9 @@ export default defineConfig({
   // Per page: canonical address, link-preview text, other-language twins,
   // structured data and the Markdown twin.
   transformHead({ pageData, siteConfig, title, description }) {
+    if (pageData.isNotFound || pageData.relativePath === '404.md') {
+      return [['meta', { name: 'robots', content: 'noindex' }]]
+    }
     const url = `${site}${pageUrl(pageData.relativePath)}`
     const current =
       languages.find((language) => language.prefix && pageData.relativePath.startsWith(language.prefix)) ??
@@ -182,6 +187,7 @@ export default defineConfig({
       ['meta', { property: 'og:image:alt', content: imageAlts[current.code] }],
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { name: 'twitter:description', content: description }],
+      ['meta', { name: 'twitter:image:alt', content: imageAlts[current.code] }],
     ]
     const docsHome = `${site}${current.prefix}`
     const productHome = `${home}${current.prefix}`
@@ -271,7 +277,10 @@ export default defineConfig({
           linkLabel: '返回文档首页',
           linkText: '返回文档首页',
         },
-        footer: { message: 'GrepDash 是社区项目，与 Greptime 无关联。' },
+        footer: {
+          message: 'GrepDash 是社区项目，与 Greptime 无关联。',
+          copyright: '<a href="https://nativeshell.cloud/">NativeShellCloud</a>',
+        },
       },
     },
   },
@@ -280,7 +289,10 @@ export default defineConfig({
     outline: { level: [2, 3] },
     editLink: { pattern: `${siteRepository}/edit/main/docs/:path`, text: 'Edit this page on GitHub' },
     socialLinks: [{ icon: 'github', link: repository }],
-    footer: { message: 'GrepDash is a community project, not affiliated with Greptime.' },
+    footer: {
+      message: 'GrepDash is a community project, not affiliated with Greptime.',
+      copyright: '<a href="https://nativeshell.cloud/">NativeShellCloud</a>',
+    },
     search: {
       provider: 'local',
       options: {

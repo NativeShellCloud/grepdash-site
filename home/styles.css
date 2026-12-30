@@ -18,6 +18,8 @@
   --link: #19654f;
   --code-bg: #f2f7f5;
   --cream: #f7f1e4;
+  --lv-error: #c8372d;
+  --lv-warn: #9a5c00;
 
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -41,6 +43,8 @@
     --link: #7fe0c4;
     --code-bg: #15241f;
     --cream: #1d2a22;
+    --lv-error: #f0756b;
+    --lv-warn: #f0b04c;
     color-scheme: dark;
   }
 }
@@ -70,7 +74,8 @@ a {
 
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 3px;
   border-radius: 6px;
@@ -391,10 +396,10 @@ h3 {
   font-weight: 700;
 }
 .mini-logs .lv-error {
-  color: #c8372d;
+  color: var(--lv-error);
 }
 .mini-logs .lv-warn {
-  color: #b06d00;
+  color: var(--lv-warn);
 }
 .mini-logs .lv-info {
   color: var(--link);
